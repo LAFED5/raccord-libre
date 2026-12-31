@@ -1,0 +1,12 @@
+{
+  "id": "retro-camescope",
+  "nom": "Rétro caméscope",
+  "description": "Souvenir de famille : image de caméscope, coupure télé et saccades, pour un vlog ou une anecdote.",
+  "auteur": "raccord",
+  "format": "9:16",
+  "ips": 30,
+  "duree_plan": 2.6,
+  "transitions": [{ "id": "tv-off", "duree": 0.9 }, { "id": "glitch", "duree": 0.4 }],
+  "effets": [[{ "id": "vhs", "force": 1 }], [{ "id": "vhs", "force": 1 }, { "id": "saccade", "ips": 12 }]],
+  "titre": { "type": "label", "couleur": "creme", "taille": 44, "duree": 2 }
+}

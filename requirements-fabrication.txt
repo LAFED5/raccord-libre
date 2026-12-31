@@ -1,0 +1,3 @@
+# Seulement pour refabriquer assets/luts et assets/sfx
+numpy
+scipy

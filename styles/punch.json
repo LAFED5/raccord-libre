@@ -1,0 +1,13 @@
+{
+  "id": "punch",
+  "nom": "Punch",
+  "description": "Rapide et nerveux : zooms secs, whip pan et image contrastée, pour les accroches et les conseils.",
+  "auteur": "raccord",
+  "format": "9:16",
+  "ips": 30,
+  "duree_plan": 2,
+  "look": { "lut": "blockbuster", "force": 0.55 },
+  "transitions": [{ "id": "whip-pan", "duree": 0.35, "direction": "gauche" }, null, { "id": "zoom-blur", "duree": 0.5 }],
+  "effets": [[{ "id": "zoom-sec", "zoom": 1.2, "a": 0.8 }], [{ "id": "camera-shake", "force": 1, "a": 0.5 }]],
+  "titre": { "type": "accroche", "police": "sans-heavy", "couleur": "blanc", "accent": "safran", "duree": 1.6 }
+}

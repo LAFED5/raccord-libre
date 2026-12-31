@@ -1,0 +1,14 @@
+{
+  "id": "cinema-doux",
+  "nom": "Cinéma doux",
+  "description": "Lent et chaleureux : fondus, lente poussée et grain de pellicule, pour un lieu, un voyage ou un portrait.",
+  "auteur": "raccord",
+  "format": "9:16",
+  "ips": 24,
+  "duree_plan": 3.5,
+  "look": { "lut": "tirage-cinema", "force": 0.7 },
+  "grain": 0.7,
+  "transitions": [{ "id": "cross-dissolve", "duree": 0.8 }, { "id": "light-leak", "duree": 1, "intensite": 0.9 }],
+  "effets": [[{ "id": "zoom-progressif", "vers": 1.1 }, { "id": "halation", "force": 0.5 }], [{ "id": "ken-burns", "sens": "droite" }]],
+  "titre": { "type": "titre", "police": "serif-italique", "couleur": "creme", "accent": "safran", "duree": 2.6, "y": 0.14, "voile": 0.4 }
+}

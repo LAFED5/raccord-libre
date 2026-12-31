@@ -1,0 +1,14 @@
+{
+  "name": "raccord-libre",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Monte des vidéos verticales en local avec ffmpeg, à partir de styles partagés par la communauté.",
+  "bin": { "raccord": "bin/raccord.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "verifier": "node bin/raccord.mjs verifier",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs"
+  }
+}

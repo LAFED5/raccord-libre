@@ -1,0 +1,13 @@
+{
+  "id": "produit-net",
+  "nom": "Produit net",
+  "description": "Propre et graphique : ouvertures en gélule et panneaux, pour présenter un produit ou une application.",
+  "auteur": "raccord",
+  "format": "9:16",
+  "ips": 30,
+  "duree_plan": 2.8,
+  "look": { "lut": "editorial", "force": 0.45 },
+  "transitions": [{ "id": "stadium-reveal", "duree": 0.8 }, { "id": "masked-frame-build", "duree": 0.9, "panneaux": 3 }],
+  "effets": [[{ "id": "zoom-out-reveal", "de": 1.3 }], []],
+  "titre": { "type": "accroche", "police": "sans-gras", "couleur": "blanc", "accent": "sauge", "duree": 2 }
+}

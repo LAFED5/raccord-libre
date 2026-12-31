@@ -1,0 +1,15 @@
+{
+  "id": "mon-style",
+  "nom": "Mon style",
+  "description": "En une phrase : l'ambiance et pour quel type de vidéo.",
+  "auteur": "ton-pseudo-github",
+  "format": "9:16",
+  "ips": 30,
+  "duree_plan": 2.5,
+  "look": { "lut": "tirage-cinema", "force": 0.6 },
+  "grain": 0.5,
+  "transitions": [{ "id": "whip-pan", "duree": 0.4, "direction": "gauche" }, null],
+  "effets": [[{ "id": "zoom-progressif", "vers": 1.12 }], []],
+  "titre": { "type": "accroche", "police": "sans-heavy", "couleur": "blanc", "accent": "safran", "duree": 2 },
+  "bruitages": true
+}

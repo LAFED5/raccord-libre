@@ -1,0 +1,4698 @@
+[
+ {
+  "id": "stadium-reveal",
+  "cat": "transitions",
+  "nom": "Stadium Reveal",
+  "fr": "Ouverture en gélule",
+  "resume": "Le plan suivant apparaît dans une forme de gélule qui grandit depuis le centre, avec un liseré qui file.",
+  "quoi": "Masque en forme de « stade » (rectangle aux bouts arrondis) qui s’agrandit avec une courbe ease-in-out ; le plan B dedans fait un léger zoom arrière (1,14 → 1) pour donner de la profondeur. Un contour blanc de 2 px vit pendant l’ouverture.",
+  "quand": "Ouvrir une nouvelle partie, révéler un produit, passer du visage à la démo. Très « pub tech / app ». Marche sur un temps fort de la musique.",
+  "styles": [
+   "Pub produit",
+   "App / SaaS",
+   "Motion design"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "stadium-reveal"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.8
+   },
+   {
+    "k": "contour",
+    "label": "Liseré",
+    "type": "range",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.1,
+    "def": 0.9
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Mets B sur la piste au-dessus de A, à cheval sur la coupe.",
+    "Masque › Rectangle, arrondi des coins au maximum, petite taille.",
+    "Image clé au début (petit), image clé 0,8 s plus loin (plein écran) ; courbe « Ease in-out » sur la taille."
+   ],
+   "premiere": [
+    "B sur V2 au-dessus de A.",
+    "Opacité › masque rectangle (ou Effet « Crop » + « Roughen Edges » à 0) ; arrondi via « Rounded Rectangle » d’un calque de forme en Track Matte Key.",
+    "Images clés sur l’échelle du masque, interpolation Bézier."
+   ],
+   "davinci": [
+    "Fusion sur le clip B : nœud Rectangle (Corner Radius 1) en masque.",
+    "Animer Width/Height avec la courbe Spline « ease ».",
+    "Ajouter un Transform (Size 1,14 → 1) sur B pour la profondeur."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav",
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Fais un stadium reveal de 0,8 s entre le plan 1 et le plan 2, calé sur le temps fort."
+ },
+ {
+  "id": "crop-reveal",
+  "cat": "transitions",
+  "nom": "Crop Reveal",
+  "fr": "Ouverture en fente",
+  "resume": "Une fine bande horizontale s’étire sur toute la largeur, puis s’ouvre en hauteur sur le plan suivant.",
+  "quoi": "Deux temps : la largeur du cadre de B passe de 0 à 100 % (ease-in-out), puis la hauteur passe de 1,4 % à 100 %. B fait un zoom arrière 1,1 → 1 pendant l’ouverture.",
+  "quand": "Entrée de titre, passage d’une ambiance à une autre, intro « cinéma ». Lit très bien en vertical.",
+  "styles": [
+   "Intro cinéma",
+   "Mode / luxe",
+   "Bande-annonce"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "crop-reveal"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.9
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "B au-dessus de A.",
+    "Masque › Rectangle : hauteur minimale, largeur 0, image clé.",
+    "À 0,35 s largeur pleine ; à 0,9 s hauteur pleine. Ease in-out."
+   ],
+   "premiere": [
+    "Effet « Crop » sur B : Left/Right 50 % → 0 puis Top/Bottom 49 % → 0.",
+    "Images clés en Bézier, B en V2."
+   ],
+   "davinci": [
+    "Inspector › Cropping sur B : Crop Left/Right puis Top/Bottom.",
+    "Courbes « Ease In/Out » dans l’éditeur d’images clés."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Ouvre la vidéo avec un crop reveal sur le premier plan."
+ },
+ {
+  "id": "masked-frame-build",
+  "cat": "transitions",
+  "nom": "Masked Frame Build",
+  "fr": "Construction en panneaux",
+  "resume": "L’image suivante se construit en 3 colonnes qui glissent en alternance, haut / bas.",
+  "quoi": "L’écran est découpé en N panneaux verticaux. Chacun se remplit avec un décalage de 0,13 s (stagger) et un sens alterné ; B glisse légèrement dans chaque panneau. Fines gouttières entre les panneaux.",
+  "quand": "Révéler une nouvelle scène, un avant / après, un lancement. Le stagger donne un rendu « fait par un motion designer ».",
+  "styles": [
+   "Motion design",
+   "Pub",
+   "Mode"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "masked-frame-build"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.9
+   },
+   {
+    "k": "panneaux",
+    "label": "Panneaux",
+    "type": "range",
+    "min": 2,
+    "max": 6,
+    "step": 1,
+    "def": 3
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Duplique B trois fois sur trois pistes.",
+    "Chaque copie : masque rectangle sur un tiers de l’écran.",
+    "Anime la position Y de chaque copie (bas → place / haut → place) avec 4 images de décalage."
+   ],
+   "premiere": [
+    "Trois copies de B, chacune recadrée (« Crop ») sur un tiers.",
+    "Images clés de position, décalées de 4 images, Bézier."
+   ],
+   "davinci": [
+    "Fusion : trois Rectangle masks + trois Transform, Merge en cascade.",
+    "Décaler les images clés de 4 images avec le Spline editor."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav",
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Passe au plan suivant avec un masked frame build en 3 panneaux."
+ },
+ {
+  "id": "logo-match-cut",
+  "cat": "transitions",
+  "nom": "Logo Match Cut",
+  "fr": "Raccord par le logo",
+  "resume": "Le logo apparaît sur le plan A, le plan B est visible à travers sa forme, puis on plonge dans le logo jusqu’à B.",
+  "quoi": "Masque = alpha du logo. Le logo entre en « overshoot » (ease-out-back), puis zoom exponentiel (×70) vers un point plein du logo : B remplit l’écran. Un liseré blanc détache le logo pendant l’entrée.",
+  "quand": "Signature de marque, fin de pub, intro de chaîne. Charge ton logo en PNG transparent.",
+  "styles": [
+   "Branding",
+   "Pub",
+   "Intro de chaîne"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "logo-match-cut",
+   "logo": true
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.6,
+    "max": 2.5,
+    "step": 0.05,
+    "def": 1.1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "CapCut n’a pas de masque en forme de logo : le plus propre est de rendre la transition avec Raccord puis d’envoyer le montage dans CapCut.",
+    "À la main : logo PNG en superposition, échelle 100 → 3000 % ancrée sur une partie pleine, courbe très raide.",
+    "Coupe vers B à l’image où le logo couvre l’écran."
+   ],
+   "premiere": [
+    "Logo en V3, B en V2, A en V1.",
+    "Sur B : effet « Track Matte Key » (Matte Alpha, piste V3).",
+    "Échelle du logo 60 → 7000 % sur 0,8 s, interpolation exponentielle ; point d’ancrage sur une partie pleine du logo."
+   ],
+   "davinci": [
+    "Fusion : Loader du logo → Transform (Size animée, Pivot sur une zone pleine).",
+    "MatteControl : alpha du logo comme Garbage Matte de B.",
+    "Merge sur A. Spline exponentielle."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav",
+   "rc-impact-cine.wav"
+  ],
+  "prompt": "Fais un logo match cut avec mon logo entre l’intro et le plan produit."
+ },
+ {
+  "id": "logo-replace",
+  "cat": "transitions",
+  "nom": "Logo Replace",
+  "fr": "Le logo prend la place",
+  "resume": "Le plan s’assombrit, le logo surgit au centre, puis s’ouvre comme une fenêtre sur le plan suivant.",
+  "quoi": "Phase 1 : voile sombre 60 % + logo blanc en ease-out-back avec ombre portée floue. Phase 2 : le logo devient masque et zoome (×70) : le plan B est révélé à travers lui pendant que le blanc s’efface.",
+  "quand": "Remplacer un objet / un moment par la marque (« powered by »), transition de sponsor, fin de vidéo.",
+  "styles": [
+   "Branding",
+   "Sponsor",
+   "Pub"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "logo-replace",
+   "logo": true
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.6,
+    "max": 2.5,
+    "step": 0.05,
+    "def": 1.2
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Logo en superposition, animation d’entrée « Zoom rebond ».",
+    "Calque noir à 60 % sous le logo.",
+    "Coupe sur B au moment où le logo grossit à 3000 %."
+   ],
+   "premiere": [
+    "Logo en V3 avec échelle 0 → 110 → 100 % (rebond).",
+    "Puis Track Matte Key comme pour le Logo Match Cut."
+   ],
+   "davinci": [
+    "Fusion : Background noir (opacité 0,6) + logo animé (Size avec rebond).",
+    "Puis logo en matte de B, Size exponentielle."
+   ]
+  },
+  "sfx": [
+   "rc-impact-cine.wav",
+   "rc-whoosh-long.wav"
+  ],
+  "prompt": "Remplace la fin du plan 3 par mon logo puis révèle le plan 4 à travers."
+ },
+ {
+  "id": "color-flip",
+  "cat": "transitions",
+  "nom": "Color Flip",
+  "fr": "Inversion de couleurs",
+  "resume": "Deux ou trois images en négatif puis en couleurs tournées, pile sur la coupe. Coup de fouet visuel.",
+  "quoi": "Images 1-2 : négatif du plan A (255 − pixel). Images 3-4 : plan B avec rotation des canaux (R→G→B). Puis B normal. Durée totale ≈ 0,2 s à 30 ips.",
+  "quand": "Sur un drop, un « boom », un changement d’énergie ; edits sport, phonk, anime.",
+  "styles": [
+   "Edit phonk",
+   "Sport",
+   "Anime edit"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "color-flip"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.1,
+    "max": 0.5,
+    "step": 0.05,
+    "def": 0.2
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Coupe en deux images avant la coupe.",
+    "Effets › Base › « Inverser » sur ces 2 images.",
+    "Sur les 2 premières images de B : Réglages › Teinte décalée à 120°."
+   ],
+   "premiere": [
+    "Effet « Invert » sur 2 images de A (rasoir).",
+    "Effet « Channel Mixer » ou « Color Balance (HLS) » Hue 120° sur 2 images de B."
+   ],
+   "davinci": [
+    "Page Color : nœud avec courbe inversée sur 2 images (Keyframes).",
+    "Hue Rotate 120° sur les 2 premières images de B."
+   ]
+  },
+  "sfx": [
+   "rc-obturateur.wav",
+   "rc-impact-sec.wav"
+  ],
+  "prompt": "Mets un color flip sur chaque drop de la musique."
+ },
+ {
+  "id": "warp-reveal",
+  "cat": "transitions",
+  "nom": "Warp Reveal",
+  "fr": "Révélation ondulée",
+  "resume": "L’image ondule comme de la chaleur ou de l’eau, et le plan suivant émerge de la vague.",
+  "quoi": "Déplacement sinusoïdal (amplitude en cloche, max ≈ 55 px) appliqué aux deux plans en sens inverse, fondu ease-in-out au milieu, B arrive avec un zoom 1,08 → 1.",
+  "quand": "Rêve, souvenir, mood, transition douce mais visible. Très « edit esthétique ».",
+  "styles": [
+   "Esthétique",
+   "Voyage",
+   "Clip"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "warp-reveal"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   },
+   {
+    "k": "amplitude",
+    "label": "Ondulation",
+    "type": "range",
+    "min": 10,
+    "max": 120,
+    "step": 5,
+    "def": 55
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Ondulation » / « Liquide ».",
+    "Ou Effets › Distorsion › « Vague » sur les 10 dernières images de A et les 10 premières de B."
+   ],
+   "premiere": [
+    "Effet « Wave Warp » sur A et B, amplitude animée 0 → 40 → 0.",
+    "Cross Dissolve au milieu."
+   ],
+   "davinci": [
+    "OpenFX « Ripple » / Fusion « Displace » avec un FastNoise animé.",
+    "Dissolve en même temps."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-grave.wav"
+  ],
+  "prompt": "Utilise un warp reveal pour passer au souvenir."
+ },
+ {
+  "id": "whip-pan",
+  "cat": "transitions",
+  "nom": "Whip Pan",
+  "fr": "Panoramique filé",
+  "resume": "L’image part très vite sur le côté avec un flou de mouvement, et le plan suivant arrive dans la même direction.",
+  "quoi": "Glissement A|B sur une bande continue avec ease-in-out quintique ; 5 échantillons de flou directionnel dont l’étalement suit la vitesse (max au milieu).",
+  "quand": "Changer de lieu, enchaîner des actions, rythme voyage / vlog. Encore mieux si tu tournes un vrai mouvement rapide en fin et début de plan.",
+  "styles": [
+   "Voyage",
+   "Vlog",
+   "Action"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "whip-pan"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.4
+   },
+   {
+    "k": "direction",
+    "label": "Direction",
+    "type": "choice",
+    "options": [
+     "gauche",
+     "droite",
+     "haut",
+     "bas"
+    ],
+    "def": "gauche"
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Glisser » ou « Flou de mouvement ».",
+    "Mieux : images clés de position (A sort à gauche, B entre par la droite) + Effet « Flou de mouvement »."
+   ],
+   "premiere": [
+    "Effet « Transform » sur A et B, position animée, décocher « Use Composition’s Shutter Angle », obturateur 360°.",
+    "Ou « Offset » + « Directional Blur »."
+   ],
+   "davinci": [
+    "Inspector › Position animée + Motion Blur dans Fusion (Transform › Motion Blur, Quality 8).",
+    "OpenFX « Directional Blur » en complément."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav",
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Enchaîne les plans de voyage avec des whip pans vers la gauche."
+ },
+ {
+  "id": "zoom-through",
+  "cat": "transitions",
+  "nom": "Zoom Through",
+  "fr": "Zoom traversant",
+  "resume": "On fonce dans le plan A jusqu’à le traverser, et le plan B arrive de très près pour se poser.",
+  "quoi": "A : zoom 1 → 6 en courbe cubique. B : zoom 3,2 → 1 en ease-out. Flou radial à 3 échantillons proportionnel à la vitesse.",
+  "quand": "Énergie, « on rentre dedans », intro, hype. Le classique des edits qui retiennent.",
+  "styles": [
+   "Hype",
+   "YouTube",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "zoom-through"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.3,
+    "max": 1.2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Zoom avant ».",
+    "Ou images clés d’échelle 100 → 400 % sur la fin de A, 300 → 100 % sur B + effet « Flou radial »."
+   ],
+   "premiere": [
+    "Calque d’effets avec « Transform » échelle 100 → 500 % (obturateur 360°) sur A, l’inverse sur B."
+   ],
+   "davinci": [
+    "Fusion : Transform Size + Motion Blur, ou OpenFX « Zoom Blur »."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav",
+   "rc-riser-tension.wav"
+  ],
+  "prompt": "Zoom through entre l’intro et la première partie."
+ },
+ {
+  "id": "spin",
+  "cat": "transitions",
+  "nom": "Spin Transition",
+  "fr": "Rotation",
+  "resume": "Le plan tourne d’un demi-tour en zoomant, le suivant finit la rotation.",
+  "quoi": "Rotation 0 → 180° (ease-in-out) + zoom en cloche 1,35 → 1,85 pour cacher les bords ; B continue de −180° à 0°.",
+  "quand": "Edits sport, voiture, danse, retournement de situation.",
+  "styles": [
+   "Sport",
+   "Auto",
+   "Danse"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "spin"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.3,
+    "max": 1.2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Rotation ».",
+    "Ou images clés de rotation + échelle 130 % + Flou de mouvement."
+   ],
+   "premiere": [
+    "« Transform » rotation 0 → 180° sur A, −180 → 0 sur B, échelle 140 %, obturateur 360°."
+   ],
+   "davinci": [
+    "Inspector › Rotation Angle animée + Zoom ; Motion Blur dans Fusion."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Spin transition sur le changement de tenue."
+ },
+ {
+  "id": "glitch",
+  "cat": "transitions",
+  "nom": "Glitch Transition",
+  "fr": "Glitch",
+  "resume": "Bandes horizontales décalées et couleurs séparées, l’image saute vers le plan suivant.",
+  "quoi": "22 bandes horizontales décalées au hasard (stable, changé 16 fois par seconde), séparation RVB par plan, bascule bande par bande vers B selon l’avancement.",
+  "quand": "Tech, gaming, cyber, « erreur », humour. À doser : 0,3 à 0,4 s.",
+  "styles": [
+   "Tech",
+   "Gaming",
+   "Cyber"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "glitch"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.4
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Glitch » ou Effets › « Glitch » sur 6 images."
+   ],
+   "premiere": [
+    "Effets « Wave Warp » (type carré) + « VR Digital Glitch » + décalage RVB (« Channel Blur »)."
+   ],
+   "davinci": [
+    "OpenFX « Glitch » / « Digital Glitch » (Resolve Studio) ou Fusion « Displace » sur un bruit à bandes."
+   ]
+  },
+  "sfx": [
+   "rc-glitch-court.wav",
+   "rc-glitch-data.wav"
+  ],
+  "prompt": "Glitch rapide entre la démo et le résultat."
+ },
+ {
+  "id": "light-leak",
+  "cat": "transitions",
+  "nom": "Light Leak",
+  "fr": "Fuite de lumière",
+  "resume": "Un halo chaud de pellicule brûle l’image et la fond dans le plan suivant.",
+  "quoi": "Fondu ease-in-out au centre + halo orangé (R 1 / V 0,6 / B 0,22) qui part d’un coin, surexposition en cloche +35 %.",
+  "quand": "Vlog, mariage, souvenir, coucher de soleil, rendu « film argentique ».",
+  "styles": [
+   "Vlog",
+   "Mariage",
+   "Lifestyle"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "light-leak"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   },
+   {
+    "k": "intensite",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.3,
+    "max": 2,
+    "step": 0.05,
+    "def": 1.15
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Fuite de lumière » / « Flash pellicule ».",
+    "Ou une incrustation light leak en mode « Écran »."
+   ],
+   "premiere": [
+    "Clip de light leak en V2, mode de fusion « Screen », + Cross Dissolve dessous."
+   ],
+   "davinci": [
+    "Light leak en mode Composite « Screen » ou « Add », Dissolve dessous."
+   ]
+  },
+  "sfx": [
+   "rc-souffle-inverse.wav"
+  ],
+  "prompt": "Light leak chaud entre chaque souvenir."
+ },
+ {
+  "id": "luma-fade",
+  "cat": "transitions",
+  "nom": "Luma Fade",
+  "fr": "Fondu par la lumière",
+  "resume": "Le plan suivant apparaît d’abord dans les zones claires, puis gagne les ombres.",
+  "quoi": "Le seuil de révélation suit la luminance de A : les hautes lumières basculent d’abord, les noirs en dernier. Transition « organique ».",
+  "quand": "Clip, ambiance, ciel → visage, transitions élégantes sans effet visible.",
+  "styles": [
+   "Cinéma",
+   "Clip",
+   "Esthétique"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "luma-fade"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Dissoudre » puis Superposition en mode « Éclaircir »."
+   ],
+   "premiere": [
+    "Effet « Gradient Wipe » avec A comme calque de dégradé."
+   ],
+   "davinci": [
+    "Fusion : Luma Keyer sur A animé (Low/High) → masque de B."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Luma fade entre le ciel et le portrait."
+ },
+ {
+  "id": "frame-in-frame",
+  "cat": "transitions",
+  "nom": "Frame in Frame",
+  "fr": "Carte qui s’ouvre",
+  "resume": "Le plan suivant arrive en carte aux coins arrondis au centre, puis grandit jusqu’au plein écran.",
+  "quoi": "B dans un rectangle arrondi qui passe de 36 % à 100 % (ease-in-out quintique) ; A s’assombrit à 45 % derrière.",
+  "quand": "Démo d’app, capture d’écran, preuve, « regarde ça ». Rendu très UI / produit.",
+  "styles": [
+   "App / SaaS",
+   "YouTube",
+   "Tuto"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "frame-in-frame"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "B au-dessus, échelle 36 %, « Arrondi » dans Masque › Rectangle.",
+    "Image clé jusqu’à 100 %, A avec Réglages › Luminosité −40."
+   ],
+   "premiere": [
+    "« Transform » échelle 36 → 100 %, coins arrondis via masque, Lumetri exposition −1 sur A."
+   ],
+   "davinci": [
+    "Fusion : Rectangle (Corner Radius) + Transform Size, Brightness Contrast sur A."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Fais entrer la capture d’écran en frame in frame."
+ },
+ {
+  "id": "split-reveal",
+  "cat": "transitions",
+  "nom": "Split Reveal",
+  "fr": "Révélation en deux moitiés",
+  "resume": "La moitié haute du plan suivant glisse depuis la droite, la moitié basse depuis la gauche.",
+  "quoi": "Deux bandes en sens contraire, ease-in-out quintique, A s’assombrit dessous.",
+  "quand": "Comparaison, avant / après, deux idées qui se rencontrent.",
+  "styles": [
+   "Motion design",
+   "Pub"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "split-reveal"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Deux copies de B masquées (haut / bas), position animée en sens opposés."
+   ],
+   "premiere": [
+    "Deux copies de B avec « Crop » haut / bas, positions opposées."
+   ],
+   "davinci": [
+    "Fusion : deux Rectangle masks + Transform en sens contraire."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Split reveal pour l’avant / après."
+ },
+ {
+  "id": "slice-reveal",
+  "cat": "transitions",
+  "nom": "Slice Reveal",
+  "fr": "Tranches en diagonale",
+  "resume": "Le plan suivant tombe en tranches diagonales, l’une après l’autre.",
+  "quoi": "6 tranches inclinées, chacune descend avec 0,06 s de décalage et un léger glissement de B.",
+  "quand": "Intros dynamiques, sport, mode.",
+  "styles": [
+   "Motion design",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "slice-reveal"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.8
+   },
+   {
+    "k": "tranches",
+    "label": "Tranches",
+    "type": "range",
+    "min": 3,
+    "max": 10,
+    "step": 1,
+    "def": 6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Copies de B avec masques linéaires inclinés, entrée décalée."
+   ],
+   "premiere": [
+    "Copies de B, masques à 4 points inclinés, décalage de 2 images."
+   ],
+   "davinci": [
+    "Fusion : Polygon masks inclinés + Transform décalés."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Slice reveal sur l’intro."
+ },
+ {
+  "id": "cross-dissolve",
+  "cat": "transitions",
+  "nom": "Cross Dissolve",
+  "fr": "Fondu enchaîné",
+  "resume": "Le plan A disparaît pendant que le plan B apparaît.",
+  "quoi": "Mélange linéaire des deux images.",
+  "quand": "Passage du temps, émotion, douceur. À éviter sur un rythme rapide.",
+  "styles": [
+   "Documentaire",
+   "Mariage"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "cross-dissolve"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › Base › « Fondu enchaîné »."
+   ],
+   "premiere": [
+    "Effets › Video Transitions › Dissolve › Cross Dissolve."
+   ],
+   "davinci": [
+    "Effects Library › Video Transitions › Cross Dissolve."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Fondu enchaîné doux de 1 s."
+ },
+ {
+  "id": "dip-to-black",
+  "cat": "transitions",
+  "nom": "Dip to Black",
+  "fr": "Passage au noir",
+  "resume": "On passe par le noir entre deux plans.",
+  "quoi": "A descend au noir, B remonte du noir.",
+  "quand": "Fin de chapitre, ellipse, pause avant une révélation.",
+  "styles": [
+   "Cinéma",
+   "Documentaire"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "dip-to-black"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Fondu au noir »."
+   ],
+   "premiere": [
+    "Dissolve › Dip to Black."
+   ],
+   "davinci": [
+    "Dip to Color Dissolve (noir)."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Passage au noir avant la révélation."
+ },
+ {
+  "id": "flash-blanc",
+  "cat": "transitions",
+  "nom": "Flash Transition",
+  "fr": "Flash blanc",
+  "resume": "Un éclair blanc pile sur la coupe.",
+  "quoi": "A monte au blanc, B redescend du blanc, en 0,3 s.",
+  "quand": "Photo, souvenir, impact, drop de musique.",
+  "styles": [
+   "Clip",
+   "Photo",
+   "Sport"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "flash-blanc"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.35
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Flash » / « Blanc »."
+   ],
+   "premiere": [
+    "Dissolve › Dip to White, 8 images."
+   ],
+   "davinci": [
+    "Dip to Color Dissolve (blanc), 8 images."
+   ]
+  },
+  "sfx": [
+   "rc-obturateur.wav"
+  ],
+  "prompt": "Flash blanc sur chaque photo."
+ },
+ {
+  "id": "iris",
+  "cat": "transitions",
+  "nom": "Iris",
+  "fr": "Ouverture ronde",
+  "resume": "Un cercle s’ouvre depuis le centre sur le plan suivant.",
+  "quoi": "Masque circulaire croissant.",
+  "quand": "Ton rétro, cartoon, focus sur un sujet.",
+  "styles": [
+   "Rétro",
+   "Humour"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "iris"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Cercle »."
+   ],
+   "premiere": [
+    "Iris › Iris Round."
+   ],
+   "davinci": [
+    "Iris › Iris (cercle)."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Iris rond sur le visage."
+ },
+ {
+  "id": "clock-wipe",
+  "cat": "transitions",
+  "nom": "Clock Wipe",
+  "fr": "Balayage horloge",
+  "resume": "Une aiguille balaie l’écran comme une horloge.",
+  "quoi": "Volet radial centré.",
+  "quand": "Passage du temps, compte à rebours.",
+  "styles": [
+   "Tuto",
+   "Humour"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "clock-wipe"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Horloge »."
+   ],
+   "premiere": [
+    "Wipe › Clock Wipe."
+   ],
+   "davinci": [
+    "Wipe › Clock Wipe."
+   ]
+  },
+  "sfx": [
+   "rc-tic.wav"
+  ],
+  "prompt": "Clock wipe pour montrer que le temps passe."
+ },
+ {
+  "id": "push",
+  "cat": "transitions",
+  "nom": "Push",
+  "fr": "Poussée",
+  "resume": "Le plan suivant pousse le précédent hors de l’écran.",
+  "quoi": "Glissement vertical des deux plans ensemble.",
+  "quand": "Défilement de type réseau social, liste, enchaînement d’exemples.",
+  "styles": [
+   "Réseaux",
+   "Liste"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "push"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Glisser vers le haut »."
+   ],
+   "premiere": [
+    "Slide › Push."
+   ],
+   "davinci": [
+    "Motion › Push."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Push vers le haut entre chaque exemple, façon scroll."
+ },
+ {
+  "id": "pixelize",
+  "cat": "transitions",
+  "nom": "Pixelate",
+  "fr": "Pixelisation",
+  "resume": "L’image se pixelise puis se reforme sur le plan suivant.",
+  "quoi": "Mosaïque grossissante puis décroissante.",
+  "quand": "Gaming, rétro, censure, tech.",
+  "styles": [
+   "Gaming",
+   "Rétro"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "pixelize"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Mosaïque » animée."
+   ],
+   "premiere": [
+    "Effet « Mosaic » animé + Cross Dissolve."
+   ],
+   "davinci": [
+    "OpenFX « Mosaic Blur » animé."
+   ]
+  },
+  "sfx": [
+   "rc-glitch-data.wav"
+  ],
+  "prompt": "Pixelisation façon jeu vidéo."
+ },
+ {
+  "id": "squeeze",
+  "cat": "transitions",
+  "nom": "Squeeze",
+  "fr": "Écrasement",
+  "resume": "Le plan s’écrase en largeur et le suivant se déplie.",
+  "quoi": "Compression horizontale puis dépliage.",
+  "quand": "Humour, rythme, cartoon.",
+  "styles": [
+   "Humour",
+   "Réseaux"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "squeeze"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Images clés d’échelle X (décoche « Échelle uniforme »)."
+   ],
+   "premiere": [
+    "« Transform » échelle largeur animée."
+   ],
+   "davinci": [
+    "Inspector › Zoom X animé."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Squeeze rapide entre les deux réactions."
+ },
+ {
+  "id": "smooth-wipe",
+  "cat": "transitions",
+  "nom": "Smooth Wipe",
+  "fr": "Volet doux",
+  "resume": "Un volet au bord flou balaie l’écran.",
+  "quoi": "Volet latéral à bord dégradé.",
+  "quand": "Corporate, tuto, transitions propres et discrètes.",
+  "styles": [
+   "Corporate",
+   "Tuto"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "smooth-wipe"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Effacer » avec bord doux."
+   ],
+   "premiere": [
+    "Wipe › Wipe, Feather 60."
+   ],
+   "davinci": [
+    "Wipe › Edge Wipe, Feather."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Volet doux de gauche à droite."
+ },
+ {
+  "id": "blur-dissolve",
+  "cat": "transitions",
+  "nom": "Blur Dissolve",
+  "fr": "Fondu flou",
+  "resume": "Le plan se floute, change, se refait net.",
+  "quoi": "Flou horizontal croissant puis décroissant pendant le mélange.",
+  "quand": "Rêve, changement de lieu doux, mise au point.",
+  "styles": [
+   "Esthétique",
+   "Vlog"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "blur-dissolve"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Flou »."
+   ],
+   "premiere": [
+    "« Gaussian Blur » animé + Cross Dissolve."
+   ],
+   "davinci": [
+    "Blur Dissolve (Resolve) ou Gaussian Blur animé."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Fondu flou entre les deux lieux."
+ },
+ {
+  "id": "diagonal-wipe",
+  "cat": "transitions",
+  "nom": "Diagonal Wipe",
+  "fr": "Volet diagonal",
+  "resume": "Le plan suivant arrive en diagonale depuis un coin.",
+  "quoi": "Volet diagonal haut-gauche → bas-droite.",
+  "quand": "Énergie modérée, sport, tutoriel.",
+  "styles": [
+   "Sport",
+   "Tuto"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "diagonal-wipe"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Masque linéaire incliné animé."
+   ],
+   "premiere": [
+    "Wipe › Wipe, angle 45°."
+   ],
+   "davinci": [
+    "Wipe › Edge Wipe 45°."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Volet diagonal entre les deux étapes."
+ },
+ {
+  "id": "door-open",
+  "cat": "transitions",
+  "nom": "Door Open",
+  "fr": "Portes qui s’ouvrent",
+  "resume": "L’image s’ouvre au centre comme deux portes.",
+  "quoi": "Ouverture horizontale depuis le centre.",
+  "quand": "Révélation, « bienvenue », découverte d’un lieu.",
+  "styles": [
+   "Immobilier",
+   "Événement"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "door-open"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Ouvrir »."
+   ],
+   "premiere": [
+    "Wipe › Barn Doors."
+   ],
+   "davinci": [
+    "Wipe › Barn Door."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-grave.wav"
+  ],
+  "prompt": "Ouverture en portes sur la visite."
+ },
+ {
+  "id": "zoom-in-dissolve",
+  "cat": "transitions",
+  "nom": "Zoom In Dissolve",
+  "fr": "Fondu zoomé",
+  "resume": "Le plan zoome légèrement en se fondant dans le suivant.",
+  "quoi": "Zoom avant doux + mélange.",
+  "quand": "Transition propre et moderne, sans effet tape-à-l’œil.",
+  "styles": [
+   "YouTube",
+   "Corporate"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "zoom-in-dissolve"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Zoom »."
+   ],
+   "premiere": [
+    "Cross Dissolve + échelle 100 → 115 % sur A."
+   ],
+   "davinci": [
+    "Cross Dissolve + Zoom animé."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Fondu zoomé entre les parties."
+ },
+ {
+  "id": "stutter-cut",
+  "cat": "coupes",
+  "nom": "Stutter / Repeat Cut",
+  "fr": "Coupe bégayée",
+  "resume": "Un micro-morceau d’image et de son est répété 2 ou 3 fois : « on-on-on y va ».",
+  "quoi": "Répéter 3 à 6 images (image + son) 2 à 3 fois, souvent sur un mot fort ou un geste.",
+  "quand": "Humour, insistance, hype, edits musicaux.",
+  "styles": [
+   "Humour",
+   "Edit",
+   "TikTok"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "stutter"
+  },
+  "params": [
+   {
+    "k": "repetitions",
+    "label": "Répétitions",
+    "type": "range",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "def": 3
+   },
+   {
+    "k": "images",
+    "label": "Images répétées",
+    "type": "range",
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "def": 4
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Coupe 4 images, duplique-les 3 fois (Ctrl+C / Ctrl+V)."
+   ],
+   "premiere": [
+    "Coupe 4 images, Alt+glisser pour dupliquer 3 fois."
+   ],
+   "davinci": [
+    "Blade 4 images, copier-coller en insertion."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Fais bégayer le mot « attends » 3 fois."
+ },
+ {
+  "id": "freeze-frame-cut",
+  "cat": "coupes",
+  "nom": "Freeze Frame",
+  "fr": "Arrêt sur image",
+  "resume": "L’image se fige — souvent avec un « record scratch » et une voix off « oui, c’est moi ».",
+  "quoi": "La dernière image du plan est tenue 1 à 2 s ; souvent avec un zoom sec, un titre ou un contour.",
+  "quand": "Storytime, humour, présentation d’un personnage, cliffhanger.",
+  "styles": [
+   "Storytime",
+   "Humour"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "freeze-frame"
+  },
+  "params": [
+   {
+    "k": "d",
+    "label": "Durée figée (s)",
+    "type": "range",
+    "min": 0.3,
+    "max": 4,
+    "step": 0.1,
+    "def": 1.2
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Clic droit › « Figer » (Freeze) sur l’image voulue."
+   ],
+   "premiere": [
+    "Clic droit › Insert Frame Hold Segment."
+   ],
+   "davinci": [
+    "Retime Controls › Freeze Frame."
+   ]
+  },
+  "sfx": [
+   "rc-obturateur.wav"
+  ],
+  "prompt": "Arrêt sur image à la fin du plan 2 avec un bruit de déclencheur."
+ },
+ {
+  "id": "reverse-cut",
+  "cat": "coupes",
+  "nom": "Reverse",
+  "fr": "Plan à l’envers",
+  "resume": "Le plan est joué à l’envers.",
+  "quoi": "Inversion de l’image (et du son si voulu).",
+  "quand": "Effet magique (objet qui revient en main), rembobinage, humour.",
+  "styles": [
+   "Magie",
+   "Humour"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "reverse"
+  },
+  "recette": {
+   "capcut": [
+    "Clic droit › « Inverser »."
+   ],
+   "premiere": [
+    "Speed/Duration › Reverse Speed."
+   ],
+   "davinci": [
+    "Retime › Reverse Segment."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Passe ce plan à l’envers."
+ },
+ {
+  "id": "speed-ramp",
+  "cat": "coupes",
+  "nom": "Speed Ramp",
+  "fr": "Rampe de vitesse",
+  "resume": "Le plan accélère brutalement puis revient à vitesse normale (ou ralentit sur l’action).",
+  "quoi": "Morceau du plan joué ×2 à ×4 (ou ×0,3), entrée et sortie franches. Avec un whoosh sur l’accélération.",
+  "quand": "Voyage, voiture, sport, transitions dans le mouvement. Signature des edits de voyage façon Sam Kolder.",
+  "styles": [
+   "Voyage",
+   "Auto",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "speed-ramp"
+  },
+  "params": [
+   {
+    "k": "a",
+    "label": "Début (s)",
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "def": 0.6
+   },
+   {
+    "k": "d",
+    "label": "Durée accélérée (s)",
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "def": 0.9
+   },
+   {
+    "k": "vitesse",
+    "label": "Vitesse",
+    "type": "range",
+    "min": 0.25,
+    "max": 4,
+    "step": 0.05,
+    "def": 3
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Vitesse › Courbe › « Montage » ou courbe perso : pic à ×5 au milieu."
+   ],
+   "premiere": [
+    "Clic droit › Show Clip Keyframes › Time Remapping › Speed ; images clés + rampes."
+   ],
+   "davinci": [
+    "Retime Curve, points de vitesse + lissage."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav"
+  ],
+  "prompt": "Speed ramp ×3 au moment où la voiture passe."
+ },
+ {
+  "id": "slow-mo",
+  "cat": "coupes",
+  "nom": "Slow Motion",
+  "fr": "Ralenti",
+  "resume": "Ralenti fluide sur un moment clé.",
+  "quoi": "Ralenti avec interpolation de mouvement (images créées entre les vraies). Idéal si tourné en 60/120 ips.",
+  "quand": "Impact, émotion, produit, sport.",
+  "styles": [
+   "Sport",
+   "Pub",
+   "Cinéma"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "slow-motion"
+  },
+  "params": [
+   {
+    "k": "vitesse",
+    "label": "Vitesse",
+    "type": "range",
+    "min": 0.2,
+    "max": 0.9,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Vitesse › Normale 0,5× + « Interpolation optique » (Smooth slow-mo)."
+   ],
+   "premiere": [
+    "Speed 50 %, Time Interpolation › Optical Flow."
+   ],
+   "davinci": [
+    "Retime 50 %, Retime Process › Optical Flow (Speed Warp en Studio)."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Ralenti fluide à 40 % sur le saut."
+ },
+ {
+  "id": "punch-in-reframe",
+  "cat": "cadrage",
+  "nom": "Punch-in Reframe",
+  "fr": "Recadrage serré",
+  "resume": "Recadrer plus serré au montage pour créer un deuxième « angle » à partir d’une seule caméra.",
+  "quoi": "Filmer en 4K pour un rendu 1080 : un recadrage à 120-140 % reste net. Alterner large / serré à chaque idée.",
+  "quand": "Face cam à une caméra, podcast, interview.",
+  "styles": [
+   "Face cam",
+   "Podcast"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-sec"
+  },
+  "params": [
+   {
+    "k": "zoom",
+    "label": "Zoom",
+    "type": "range",
+    "min": 1.05,
+    "max": 1.8,
+    "step": 0.01,
+    "def": 1.25
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Échelle 125 % sur la moitié des plans."
+   ],
+   "premiere": [
+    "Effect Controls › Scale 125 %."
+   ],
+   "davinci": [
+    "Inspector › Zoom 1,25."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Alterne plan large et recadrage à 125 % à chaque nouvelle idée."
+ },
+ {
+  "id": "letterbox-cinema",
+  "cat": "cadrage",
+  "nom": "Cinematic Bars",
+  "fr": "Bandes cinéma",
+  "resume": "Bandes noires en haut et en bas pour un format « film » 2.39:1.",
+  "quoi": "En 16:9 : bandes calculées pour 2.39:1. En vertical : bandes de 11 % pour l’effet « cinéma ».",
+  "quand": "Intro, moment dramatique, rendu « film ».",
+  "styles": [
+   "Cinéma",
+   "Voyage"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "letterbox"
+  },
+  "params": [
+   {
+    "k": "ratio",
+    "label": "Ratio",
+    "type": "range",
+    "min": 1.85,
+    "max": 2.76,
+    "step": 0.01,
+    "def": 2.39
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Cinéma » / « Bandes noires », ou deux rectangles noirs en superposition."
+   ],
+   "premiere": [
+    "Calque d’effets + « Crop » Top/Bottom 12 %."
+   ],
+   "davinci": [
+    "Timeline › Output Blanking › 2.39."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Ajoute des bandes cinéma 2.39 sur l’intro."
+ },
+ {
+  "id": "close-up",
+  "cat": "cadrage",
+  "nom": "Close-Up",
+  "fr": "Gros plan",
+  "resume": "Le visage remplit le cadre : émotion, intensité.",
+  "quoi": "Des épaules au-dessus de la tête.",
+  "quand": "Moment fort, confession, réaction.",
+  "styles": [
+   "Face cam",
+   "Cinéma"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-sec"
+  },
+  "recette": {
+   "capcut": [
+    "Recadre à 140-160 % sur le visage au moment fort."
+   ],
+   "premiere": [
+    "Recadre à 140-160 % sur le visage au moment fort."
+   ],
+   "davinci": [
+    "Recadre à 140-160 % sur le visage au moment fort."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Passe en gros plan sur la phrase la plus forte."
+ },
+ {
+  "id": "dutch-tilt",
+  "cat": "angles",
+  "nom": "Dutch Angle",
+  "fr": "Plan débullé",
+  "resume": "Horizon incliné : malaise, folie, énergie.",
+  "quoi": "Rotation de 5 à 15°.",
+  "quand": "Tension, ivresse, hype, clip rap.",
+  "styles": [
+   "Clip",
+   "Thriller"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "dutch-angle"
+  },
+  "params": [
+   {
+    "k": "angle",
+    "label": "Angle (°)",
+    "type": "range",
+    "min": -20,
+    "max": 20,
+    "step": 1,
+    "def": 8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Rotation 8° + échelle 115 %."
+   ],
+   "premiere": [
+    "Rotation 8°, Scale 115 %."
+   ],
+   "davinci": [
+    "Inspector › Rotation 8, Zoom 1,15."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Penche le plan de 8° pour le malaise."
+ },
+ {
+  "id": "mirror-shot",
+  "cat": "angles",
+  "nom": "Mirror Shot",
+  "fr": "Reflet",
+  "resume": "Le sujet filmé à travers un miroir ou une vitre.",
+  "quoi": "Double lecture, introspection.",
+  "quand": "Mode, routine du matin, introspection.",
+  "styles": [
+   "Mode",
+   "Lifestyle"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "mirror"
+  },
+  "recette": {
+   "capcut": [
+    "Mets au point sur le reflet, pas sur le miroir."
+   ],
+   "premiere": [
+    "Mets au point sur le reflet, pas sur le miroir."
+   ],
+   "davinci": [
+    "Mets au point sur le reflet, pas sur le miroir."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "zoom-sec",
+  "cat": "mouvements",
+  "nom": "Punch-in Zoom",
+  "fr": "Zoom sec",
+  "resume": "Recadrage instantané plus serré, sans mouvement, pile sur un mot fort.",
+  "quoi": "Échelle 100 → 115-130 % en une image. Revenir à 100 % à la coupe suivante. Le geste de base des face cams qui retiennent.",
+  "quand": "Mot important, punchline, changement d’idée. Une coupe sur deux en face cam.",
+  "styles": [
+   "Face cam",
+   "YouTube",
+   "TikTok"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-sec"
+  },
+  "params": [
+   {
+    "k": "zoom",
+    "label": "Zoom",
+    "type": "range",
+    "min": 1.05,
+    "max": 1.8,
+    "step": 0.01,
+    "def": 1.22
+   },
+   {
+    "k": "a",
+    "label": "À partir de (s)",
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Coupe au mot (Ctrl+B), échelle 122 % sur la partie droite."
+   ],
+   "premiere": [
+    "Rasoir au mot, Scale 122 % sur le second morceau."
+   ],
+   "davinci": [
+    "Blade au mot, Zoom 1,22."
+   ]
+  },
+  "sfx": [
+   "rc-impact-sec.wav",
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": "Zoom sec à 122 % sur chaque punchline."
+ },
+ {
+  "id": "zoom-progressif",
+  "cat": "mouvements",
+  "nom": "Slow Push-in",
+  "fr": "Zoom progressif",
+  "resume": "Rapprochement lent et continu : tension, intimité, importance.",
+  "quoi": "Échelle 100 → 115 % sur toute la durée, courbe ease-in-out.",
+  "quand": "Confession, storytelling, moment qui monte.",
+  "styles": [
+   "Storytime",
+   "Cinéma",
+   "Documentaire"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-progressif"
+  },
+  "params": [
+   {
+    "k": "vers",
+    "label": "Zoom final",
+    "type": "range",
+    "min": 1.03,
+    "max": 1.5,
+    "step": 0.01,
+    "def": 1.15
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Image clé au début (100 %), à la fin (115 %)."
+   ],
+   "premiere": [
+    "Scale 100 → 115, Bézier."
+   ],
+   "davinci": [
+    "Dynamic Zoom ou Zoom animé."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Zoom progressif lent pendant toute l’histoire."
+ },
+ {
+  "id": "zoom-out-reveal",
+  "cat": "mouvements",
+  "nom": "Zoom-out Reveal",
+  "fr": "Zoom arrière révélateur",
+  "resume": "On part serré et on recule vite pour révéler la scène.",
+  "quoi": "Échelle 160 → 100 % en ease-out exponentiel.",
+  "quand": "Révéler un lieu, une foule, une chute comique.",
+  "styles": [
+   "Voyage",
+   "Humour"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "zoom-out-reveal"
+  },
+  "params": [
+   {
+    "k": "de",
+    "label": "Zoom de départ",
+    "type": "range",
+    "min": 1.2,
+    "max": 3,
+    "step": 0.05,
+    "def": 1.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Échelle 160 → 100 %, courbe « Ease out »."
+   ],
+   "premiere": [
+    "Scale 160 → 100, Bézier sortant."
+   ],
+   "davinci": [
+    "Zoom 1,6 → 1, ease out."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav"
+  ],
+  "prompt": "Zoom arrière rapide pour révéler la vue."
+ },
+ {
+  "id": "crash-zoom",
+  "cat": "mouvements",
+  "nom": "Crash Zoom",
+  "fr": "Zoom choc",
+  "resume": "Zoom avant ultra-rapide avec flou de mouvement : effet « dramatique / comique ».",
+  "quoi": "Échelle 100 → 190 % en 0,22 s (accélération), flou de mouvement pendant le zoom.",
+  "quand": "Réaction, choc, humour, révélation.",
+  "styles": [
+   "Humour",
+   "Réaction",
+   "Anime"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "crash-zoom"
+  },
+  "params": [
+   {
+    "k": "zoom",
+    "label": "Zoom",
+    "type": "range",
+    "min": 1.3,
+    "max": 3,
+    "step": 0.05,
+    "def": 1.9
+   },
+   {
+    "k": "a",
+    "label": "Moment (s)",
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Images clés échelle 100 → 190 % sur 6 images + Effet « Flou de mouvement »."
+   ],
+   "premiere": [
+    "« Transform » Scale 100 → 190, obturateur 360°."
+   ],
+   "davinci": [
+    "Zoom animé + Motion Blur (Fusion)."
+   ]
+  },
+  "sfx": [
+   "rc-impact-cine.wav",
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Crash zoom sur ma réaction."
+ },
+ {
+  "id": "bounce-zoom",
+  "cat": "mouvements",
+  "nom": "Beat Bounce",
+  "fr": "Zoom rebond sur le temps",
+  "resume": "L’image « tape » légèrement à chaque temps de la musique.",
+  "quoi": "Pic d’échelle +9 % sur le temps, retour exponentiel en 0,2 s.",
+  "quand": "Edits musicaux, montages sport, clips.",
+  "styles": [
+   "Edit",
+   "Clip",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "bounce-zoom"
+  },
+  "params": [
+   {
+    "k": "amplitude",
+    "label": "Amplitude",
+    "type": "range",
+    "min": 0.02,
+    "max": 0.25,
+    "step": 0.01,
+    "def": 0.09
+   },
+   {
+    "k": "tous",
+    "label": "Tous les (s)",
+    "type": "range",
+    "min": 0.25,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Marqueurs de battement, puis Animation › Combo « Rebond » ou images clés 100/109/100."
+   ],
+   "premiere": [
+    "Images clés Scale 100 → 109 → 100 sur chaque marqueur."
+   ],
+   "davinci": [
+    "Images clés de Zoom sur chaque marqueur."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Zoom rebond sur chaque temps du refrain."
+ },
+ {
+  "id": "ken-burns",
+  "cat": "mouvements",
+  "nom": "Ken Burns",
+  "fr": "Ken Burns",
+  "resume": "Zoom lent + glissement latéral sur une photo ou un plan fixe.",
+  "quoi": "Échelle 104 → 118 % et décalage horizontal ±15 %.",
+  "quand": "Photos, documentaire, archives, immobilier.",
+  "styles": [
+   "Documentaire",
+   "Immobilier",
+   "Mariage"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "ken-burns"
+  },
+  "params": [
+   {
+    "k": "sens",
+    "label": "Sens",
+    "type": "choice",
+    "options": [
+     "droite",
+     "gauche"
+    ],
+    "def": "droite"
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Images clés échelle + position."
+   ],
+   "premiere": [
+    "Scale + Position animés."
+   ],
+   "davinci": [
+    "Inspector › Dynamic Zoom."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Effet Ken Burns sur toutes les photos."
+ },
+ {
+  "id": "camera-shake",
+  "cat": "mouvements",
+  "nom": "Camera Shake",
+  "fr": "Tremblement",
+  "resume": "Secousse courte sur un impact, une basse, une explosion.",
+  "quoi": "Décalages rapides (≈ 47 Hz) qui s’éteignent en 0,5 s, image agrandie à 108 % pour cacher les bords.",
+  "quand": "Impact, drop, coup de poing, chute.",
+  "styles": [
+   "Action",
+   "Edit",
+   "Gaming"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "camera-shake"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05,
+    "def": 1
+   },
+   {
+    "k": "a",
+    "label": "Moment (s)",
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Secousse » / « Tremblement » sur 10 images."
+   ],
+   "premiere": [
+    "Effet « Transform » + expression wiggle via preset, ou « Camera Shake » (Effets intégrés 2024+)."
+   ],
+   "davinci": [
+    "Fusion › Camera Shake."
+   ]
+  },
+  "sfx": [
+   "rc-impact-cine.wav",
+   "rc-sub-drop.wav"
+  ],
+  "prompt": "Secousse sur chaque impact."
+ },
+ {
+  "id": "handheld",
+  "cat": "mouvements",
+  "nom": "Handheld Drift",
+  "fr": "Caméra à l’épaule",
+  "resume": "Légère dérive organique : le plan fixe paraît tenu à la main.",
+  "quoi": "Dérive lente (≈ 1-2 Hz), amplitude 1 %.",
+  "quand": "Rendre vivant un plan sur pied, documentaire, intimité.",
+  "styles": [
+   "Documentaire",
+   "Vlog"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "handheld"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Caméra à main » ou images clés de position lentes."
+   ],
+   "premiere": [
+    "Preset de dérive ou Warp Stabilizer inversé."
+   ],
+   "davinci": [
+    "Fusion › Camera Shake, fréquence basse."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Ajoute une légère dérive caméra à l’épaule."
+ },
+ {
+  "id": "rgb-split",
+  "cat": "effets",
+  "nom": "RGB Split",
+  "fr": "Séparation RVB",
+  "resume": "Les canaux rouge et bleu se décalent : aberration chromatique.",
+  "quoi": "Décalage horizontal R/B de ≈ 1,2 % de la largeur.",
+  "quand": "Glitch, impact, ambiance club / tech.",
+  "styles": [
+   "Edit",
+   "Tech",
+   "Clip"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "rgb-split"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Aberration chromatique » / « RVB »."
+   ],
+   "premiere": [
+    "« Channel Blur » ou trois calques R/V/B décalés en mode Écran."
+   ],
+   "davinci": [
+    "OpenFX « Chromatic Aberration »."
+   ]
+  },
+  "sfx": [
+   "rc-glitch-data.wav"
+  ],
+  "prompt": "RGB split sur les drops."
+ },
+ {
+  "id": "vhs",
+  "cat": "effets",
+  "nom": "VHS / Camcorder",
+  "fr": "Caméscope VHS",
+  "resume": "Look cassette : couleurs baveuses, bruit, flou léger.",
+  "quoi": "LUT caméscope + décalage de chroma + flou 0,7 + bruit temporel.",
+  "quand": "Nostalgie, années 90-2000, souvenirs, humour.",
+  "styles": [
+   "Rétro",
+   "Vlog"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "vhs"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › Rétro › « VHS »."
+   ],
+   "premiere": [
+    "Lumetri (saturation, flou), « Noise », « Channel Blur »."
+   ],
+   "davinci": [
+    "Film Look Creator / OpenFX « Analog Damage »."
+   ]
+  },
+  "sfx": [
+   "rc-zip-texte.wav"
+  ],
+  "prompt": "Look VHS sur les souvenirs."
+ },
+ {
+  "id": "film-grain",
+  "cat": "effets",
+  "nom": "Film Grain",
+  "fr": "Grain pellicule",
+  "resume": "Grain fin qui donne une texture « film ».",
+  "quoi": "Bruit de luminance animé, toujours après l’étalonnage.",
+  "quand": "Presque toujours, à petite dose, pour un rendu cinéma.",
+  "styles": [
+   "Cinéma",
+   "Mode"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "film-grain"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Grain » à 20-30 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative ou « Noise » 4 %."
+   ],
+   "davinci": [
+    "OpenFX « Film Grain » (35 mm, faible)."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Grain fin sur tout le montage."
+ },
+ {
+  "id": "vignette",
+  "cat": "effets",
+  "nom": "Vignette",
+  "fr": "Vignettage",
+  "resume": "Bords légèrement assombris pour attirer l’œil au centre.",
+  "quoi": "Assombrissement radial.",
+  "quand": "Portraits, produit, ambiance.",
+  "styles": [
+   "Cinéma",
+   "Portrait"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "vignette"
+  },
+  "recette": {
+   "capcut": [
+    "Réglages › Vignette."
+   ],
+   "premiere": [
+    "Lumetri › Vignette −1."
+   ],
+   "davinci": [
+    "Fenêtre circulaire inversée, exposition −0,5."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "flash-frame",
+  "cat": "effets",
+  "nom": "Flash Frame",
+  "fr": "Image flash",
+  "resume": "Une ou deux images blanches sur un temps fort.",
+  "quoi": "Blanc 92 % pendant 1 image puis 40 % pendant 2.",
+  "quand": "Drop, photo, coupe d’énergie.",
+  "styles": [
+   "Edit",
+   "Clip"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "flash"
+  },
+  "params": [
+   {
+    "k": "a",
+    "label": "Moment (s)",
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Flash » sur 3 images."
+   ],
+   "premiere": [
+    "Couleur blanche 2 images en V2, opacité 90 → 40 %."
+   ],
+   "davinci": [
+    "Solid Color blanc 2 images."
+   ]
+  },
+  "sfx": [
+   "rc-obturateur.wav"
+  ],
+  "prompt": "Flash blanc sur chaque drop."
+ },
+ {
+  "id": "echo-trails",
+  "cat": "effets",
+  "nom": "Echo Trails",
+  "fr": "Traînées lumineuses",
+  "resume": "Les zones claires laissent une traînée derrière elles.",
+  "quoi": "Rémanence des hautes lumières (decay 0,93).",
+  "quand": "Danse, soirée, néons, clip.",
+  "styles": [
+   "Clip",
+   "Soirée"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "echo-trails"
+  },
+  "recette": {
+   "capcut": [
+    "Effets › « Rémanence » / « Écho »."
+   ],
+   "premiere": [
+    "Effet « Echo » (Echo Time −0,03, Number 6)."
+   ],
+   "davinci": [
+    "OpenFX « Ghosting » / Fusion « Trails »."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "motion-blur",
+  "cat": "effets",
+  "nom": "Motion Blur",
+  "fr": "Flou de mouvement",
+  "resume": "Mouvements plus fluides et cinéma, comme un obturateur à 180°.",
+  "quoi": "Mélange de 4 images consécutives.",
+  "quand": "Footage trop « net » (obturateur rapide), mouvements de caméra.",
+  "styles": [
+   "Cinéma",
+   "Auto"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "motion-blur"
+  },
+  "recette": {
+   "capcut": [
+    "Effets › « Flou de mouvement »."
+   ],
+   "premiere": [
+    "« Transform » obturateur 180°, ou Pixel Motion Blur."
+   ],
+   "davinci": [
+    "OpenFX « Motion Blur »."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "glow",
+  "cat": "effets",
+  "nom": "Glow / Bloom",
+  "fr": "Halo lumineux",
+  "resume": "Les lumières diffusent un halo doux.",
+  "quoi": "Copie floutée mélangée en mode Écran à 45 %.",
+  "quand": "Rêve, mode, beauté, nuit.",
+  "styles": [
+   "Beauté",
+   "Mode",
+   "Clip"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "glow"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.45
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effets › « Lueur »."
+   ],
+   "premiere": [
+    "Copie en V2, Gaussian Blur 40, mode Screen 40 %."
+   ],
+   "davinci": [
+    "OpenFX « Glow »."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Halo doux sur les plans de nuit."
+ },
+ {
+  "id": "mirror-fx",
+  "cat": "effets",
+  "nom": "Mirror Effect",
+  "fr": "Effet miroir",
+  "resume": "La moitié de l’image est reflétée.",
+  "quoi": "Moitié gauche retournée sur la droite.",
+  "quand": "Clip, kaléidoscope, symétrie artificielle.",
+  "styles": [
+   "Clip"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "mirror"
+  },
+  "recette": {
+   "capcut": [
+    "Effets › « Miroir »."
+   ],
+   "premiere": [
+    "Effet « Mirror »."
+   ],
+   "davinci": [
+    "OpenFX « Mirrors »."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "negatif-beat",
+  "cat": "effets",
+  "nom": "Invert on Beat",
+  "fr": "Négatif sur le temps",
+  "resume": "L’image passe en négatif deux images sur chaque temps fort.",
+  "quoi": "Inversion de 0,07 s aux instants donnés.",
+  "quand": "Phonk, edits anime, sport.",
+  "styles": [
+   "Edit phonk",
+   "Anime edit"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "negatif-beat"
+  },
+  "recette": {
+   "capcut": [
+    "Effets › « Inverser » sur 2 images à chaque temps."
+   ],
+   "premiere": [
+    "« Invert » sur 2 images (rasoir)."
+   ],
+   "davinci": [
+    "Nœud inversé avec images clés."
+   ]
+  },
+  "sfx": [
+   "rc-impact-sec.wav"
+  ],
+  "prompt": "Négatif sur chaque kick du drop."
+ },
+ {
+  "id": "noir-et-blanc",
+  "cat": "effets",
+  "nom": "Black & White",
+  "fr": "Noir et blanc contrasté",
+  "resume": "Noir et blanc avec du contraste.",
+  "quoi": "Désaturation + contraste 1,12.",
+  "quand": "Flashback, gravité, mode, élégance.",
+  "styles": [
+   "Mode",
+   "Cinéma"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "noir-et-blanc"
+  },
+  "recette": {
+   "capcut": [
+    "Réglages › Saturation −100, Contraste +15."
+   ],
+   "premiere": [
+    "Lumetri › Saturation 0."
+   ],
+   "davinci": [
+    "Saturation 0, courbe en S."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "zoom-blur",
+  "cat": "transitions",
+  "nom": "Zoom Blur",
+  "fr": "Zoom radial flou",
+  "resume": "A fonce dans l’objectif avec un flou radial, B en ressort.",
+  "quoi": "Zoom 1 → 1,9 sur A avec quatre échantillons en étoile (flou radial), puis B part de 1,9 et se pose à 1. Le pic de flou est sur la coupe.",
+  "quand": "Montages énergiques, voyage, sport, enchaîner deux lieux.",
+  "styles": [
+   "Edit",
+   "Voyage",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "zoom-blur"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Zoom avant » ou « Flou de zoom », 0,5 s."
+   ],
+   "premiere": [
+    "Effet « Transform » échelle 100 → 190 + « Radial Blur » (Zoom) qui monte, puis l’inverse sur B."
+   ],
+   "davinci": [
+    "Edit › Transitions › « Zoom » + Fusion « Directional Blur » type Zoom."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Zoom blur entre chaque lieu."
+ },
+ {
+  "id": "stores",
+  "cat": "transitions",
+  "nom": "Blinds",
+  "fr": "Stores vénitiens",
+  "resume": "B se dévoile lame par lame, en cascade.",
+  "quoi": "8 lames horizontales qui se remplissent l’une après l’autre (décalage de 45 ms), courbe ease-in-out.",
+  "quand": "Révéler un produit, une liste, un avant/après. Très éditorial.",
+  "styles": [
+   "Pub produit",
+   "Mode / luxe"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "stores"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.8
+   },
+   {
+    "k": "lames",
+    "label": "Lames",
+    "type": "range",
+    "min": 3,
+    "max": 16,
+    "step": 1,
+    "def": 8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Stores » / « Volets »."
+   ],
+   "premiere": [
+    "« Venetian Blinds » (Transition) ou masques en bandes animés."
+   ],
+   "davinci": [
+    "Transitions › Shape › « Venetian Blind »."
+   ]
+  },
+  "sfx": [
+   "rc-zip-texte.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "film-burn",
+  "cat": "transitions",
+  "nom": "Film Burn",
+  "fr": "Brûlure de pellicule",
+  "resume": "Une brûlure orangée ronge l’image depuis un coin et laisse place au plan suivant.",
+  "quoi": "Front organique (champ de sinus) qui avance en diagonale avec une lueur blanc-orangé sur le bord ; A s’éclaire avant d’être « brûlée ».",
+  "quand": "Souvenirs, vlog voyage, clips, rendu argentique. Sur un temps fort lent.",
+  "styles": [
+   "Vlog",
+   "Clip",
+   "Vintage"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "film-burn"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "def": 1.1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Superpose un overlay « film burn » en mode Écran, à cheval sur la coupe."
+   ],
+   "premiere": [
+    "Overlay film burn en mode « Screen » au-dessus de la coupe, 1 s."
+   ],
+   "davinci": [
+    "Overlay en Composite Mode « Screen » sur V3, ou Fusion « Fast Noise » + masque."
+   ]
+  },
+  "sfx": [
+   "rc-souffle-inverse.wav"
+  ],
+  "prompt": "Film burn entre les deux souvenirs."
+ },
+ {
+  "id": "pile-cartes",
+  "cat": "transitions",
+  "nom": "Card Stack Push",
+  "fr": "Pile de cartes",
+  "resume": "B monte par-dessus A comme une carte, A recule dans l’ombre.",
+  "quoi": "B glisse du bas (ease in-out quint) avec une ombre sur son bord haut ; A s’assombrit de 55 %. Le langage des interfaces iOS.",
+  "quand": "Tutos, apps, listes « 3 astuces », passer d’un point à l’autre.",
+  "styles": [
+   "App / SaaS",
+   "Tuto",
+   "TikTok"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "pile-cartes"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "B au-dessus, image clé Position bas → 0, « Ease out », ombre portée."
+   ],
+   "premiere": [
+    "Transform Position Y + Drop Shadow sur B, Opacité de A vers 45 %."
+   ],
+   "davinci": [
+    "Inspector Position Y animée + Fusion Drop Shadow."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "mosaique",
+  "cat": "transitions",
+  "nom": "Tile Reveal",
+  "fr": "Mosaïque",
+  "resume": "Le plan suivant apparaît tuile par tuile, dans un ordre aléatoire.",
+  "quoi": "Grille 6 × 11 ; chaque tuile a son propre moment et fait un mini-zoom 1,25 → 1 à son entrée ; joints sombres pendant la transition.",
+  "quand": "Tech, gaming, révélation de collage, « grid » Instagram.",
+  "styles": [
+   "Tech",
+   "Gaming",
+   "Motion design"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "transition": "mosaique"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.9
+   },
+   {
+    "k": "colonnes",
+    "label": "Colonnes",
+    "type": "range",
+    "min": 3,
+    "max": 12,
+    "step": 1,
+    "def": 6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Mosaïque » / « Grille »."
+   ],
+   "premiere": [
+    "Plug-in ou masques en grille avec décalages."
+   ],
+   "davinci": [
+    "Fusion : Grid + Time Offset par tuile."
+   ]
+  },
+  "sfx": [
+   "rc-glitch-court.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "flip-3d",
+  "cat": "transitions",
+  "nom": "3D Card Flip",
+  "fr": "Retournement 3D",
+  "resume": "L’image se retourne comme une carte : A au recto, B au verso.",
+  "quoi": "Compression horizontale en cosinus jusqu’à la tranche, ombrage selon l’angle, puis B se déplie.",
+  "quand": "Avant / après, deux options, « vs », recto-verso d’un produit.",
+  "styles": [
+   "Pub produit",
+   "Comparatif"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "flip-3d"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Retourner » / « Flip 3D »."
+   ],
+   "premiere": [
+    "« Basic 3D » Swivel 0 → 90° sur A puis −90 → 0° sur B."
+   ],
+   "davinci": [
+    "Fusion : nœud 3D « ImagePlane3D » animé en rotation Y."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "tv-off",
+  "cat": "transitions",
+  "nom": "TV Turn-Off",
+  "fr": "Extinction télé",
+  "resume": "A s’écrase en ligne lumineuse comme un vieux tube cathodique, puis B se rallume.",
+  "quoi": "Compression verticale qui surexpose, ligne qui se rétracte, point, noir, puis B s’ouvre depuis la ligne.",
+  "quand": "Humour, fin de chapitre, « on coupe », rétro.",
+  "styles": [
+   "Humour",
+   "Rétro",
+   "TikTok"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "tv-off"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transitions › « Éteindre la TV »."
+   ],
+   "premiere": [
+    "Transform Scale Height 100 → 1 %, Scale Width 100 → 0, Brightness +."
+   ],
+   "davinci": [
+    "Inspector Zoom Y puis X animés + Glow."
+   ]
+  },
+  "sfx": [
+   "rc-statique-tv.wav"
+  ],
+  "prompt": "Extinction télé à la fin de la blague."
+ },
+ {
+  "id": "vent",
+  "cat": "transitions",
+  "nom": "Wind Wipe",
+  "fr": "Coup de vent",
+  "resume": "B balaie A en filaments horizontaux, comme soufflé par le vent.",
+  "quoi": "Volet natif « hlwind » : bord déchiqueté par du bruit.",
+  "quand": "Plein air, mode, voyage, texte qui s’envole.",
+  "styles": [
+   "Voyage",
+   "Mode"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "vent"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Transition « Vent » / « Wind » (CapCut), ou volet avec bord en bruit."
+   ],
+   "premiere": [
+    "Transition « Vent » / « Wind » (CapCut), ou volet avec bord en bruit."
+   ],
+   "davinci": [
+    "Transition « Vent » / « Wind » (CapCut), ou volet avec bord en bruit."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-long.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "fondu-gris",
+  "cat": "transitions",
+  "nom": "Desaturate Dissolve",
+  "fr": "Fondu par le gris",
+  "resume": "A perd ses couleurs, B les retrouve : un fondu plus « auteur ».",
+  "quoi": "Fondu natif « fadegrays ».",
+  "quand": "Souvenir, flashback, passage au présent.",
+  "styles": [
+   "Cinéma",
+   "Documentaire"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "fondu-gris"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Fondu enchaîné + saturation de A animée vers 0."
+   ],
+   "premiere": [
+    "Fondu enchaîné + saturation de A animée vers 0."
+   ],
+   "davinci": [
+    "Fondu enchaîné + saturation de A animée vers 0."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "couverture",
+  "cat": "transitions",
+  "nom": "Cover Up",
+  "fr": "Recouvrement",
+  "resume": "B monte et recouvre A sans le pousser.",
+  "quoi": "Volet natif « coverup ».",
+  "quand": "Listes, tutos, rythmes rapides.",
+  "styles": [
+   "Tuto",
+   "TikTok"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "couverture"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "B entre du bas par image clé de position."
+   ],
+   "premiere": [
+    "B entre du bas par image clé de position."
+   ],
+   "davinci": [
+    "B entre du bas par image clé de position."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "devoilement",
+  "cat": "transitions",
+  "nom": "Reveal Down",
+  "fr": "Dévoilement",
+  "resume": "A glisse vers le bas et découvre B, resté immobile dessous.",
+  "quoi": "Volet natif « revealdown ».",
+  "quand": "Révéler un plat, un lieu, un résultat.",
+  "styles": [
+   "Food",
+   "Immobilier"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "devoilement"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "A au-dessus, image clé de position vers le bas."
+   ],
+   "premiere": [
+    "A au-dessus, image clé de position vers le bas."
+   ],
+   "davinci": [
+    "A au-dessus, image clé de position vers le bas."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "cercle-noir",
+  "cat": "transitions",
+  "nom": "Circle Crop",
+  "fr": "Iris au noir",
+  "resume": "Le cercle se referme au noir sur A puis s’ouvre sur B — le « That’s all folks ».",
+  "quoi": "Transition native « circlecrop ».",
+  "quand": "Humour, fin de séquence, ton rétro / cartoon.",
+  "styles": [
+   "Humour",
+   "Rétro"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "cercle-noir"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.9
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Masque cercle qui se ferme au centre puis se rouvre."
+   ],
+   "premiere": [
+    "Masque cercle qui se ferme au centre puis se rouvre."
+   ],
+   "davinci": [
+    "Masque cercle qui se ferme au centre puis se rouvre."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "fenetre",
+  "cat": "transitions",
+  "nom": "Rect Crop",
+  "fr": "Fenêtre",
+  "resume": "Le cadre se resserre en rectangle sur A puis s’ouvre sur B.",
+  "quoi": "Transition native « rectcrop ».",
+  "quand": "Chapitrage, cinéma, transitions sobres.",
+  "styles": [
+   "Cinéma"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "fenetre"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Masque rectangle qui se ferme puis se rouvre."
+   ],
+   "premiere": [
+    "Masque rectangle qui se ferme puis se rouvre."
+   ],
+   "davinci": [
+    "Masque rectangle qui se ferme puis se rouvre."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "distance",
+  "cat": "transitions",
+  "nom": "Distance Morph",
+  "fr": "Fondu de distance",
+  "resume": "Un fondu qui « coule » par les écarts de couleur : organique, presque un morph.",
+  "quoi": "Transition native « distance ».",
+  "quand": "Deux plans aux couleurs proches, ambiance onirique.",
+  "styles": [
+   "Clip",
+   "Mode"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "transition": "distance"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Fondu + léger morph (Morph Cut sur Premiere, Smooth Cut sur DaVinci)."
+   ],
+   "premiere": [
+    "Fondu + léger morph (Morph Cut sur Premiere, Smooth Cut sur DaVinci)."
+   ],
+   "davinci": [
+    "Fondu + léger morph (Morph Cut sur Premiere, Smooth Cut sur DaVinci)."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-grave.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "tranches",
+  "cat": "transitions",
+  "nom": "Slice Wipe",
+  "fr": "Tranches",
+  "resume": "B arrive en tranches verticales décalées.",
+  "quoi": "Transition native « hrslice ».",
+  "quand": "Tech, sport, enchaînements rapides.",
+  "styles": [
+   "Sport",
+   "Tech"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "tranches"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.6
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Volet en bandes décalées."
+   ],
+   "premiere": [
+    "Volet en bandes décalées."
+   ],
+   "davinci": [
+    "Volet en bandes décalées."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "rideau",
+  "cat": "transitions",
+  "nom": "Barn Door",
+  "fr": "Rideau",
+  "resume": "A s’ouvre comme un rideau vertical au centre et révèle B.",
+  "quoi": "Transition native « vertopen ».",
+  "quand": "Ouverture, inauguration, avant-première.",
+  "styles": [
+   "Événement",
+   "Pub"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "rideau"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Deux masques qui s’écartent depuis le centre."
+   ],
+   "premiere": [
+    "Deux masques qui s’écartent depuis le centre."
+   ],
+   "davinci": [
+    "Deux masques qui s’écartent depuis le centre."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "rotation",
+  "cat": "mouvements",
+  "nom": "Barrel Roll / Spin",
+  "fr": "Rotation dans le plan",
+  "resume": "Le cadre tourne sur lui-même (petit angle pour un punch, 360° pour un tonneau).",
+  "quoi": "Rotation avec zoom qui couvre toujours le cadre (aucun coin noir) et courbe ease-in-out.",
+  "quand": "Edits énergiques, transitions dans le plan, sport, clip.",
+  "styles": [
+   "Edit",
+   "Clip",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "rotation"
+  },
+  "params": [
+   {
+    "k": "angle",
+    "label": "Angle (°)",
+    "type": "range",
+    "min": -360,
+    "max": 360,
+    "step": 5,
+    "def": 360
+   },
+   {
+    "k": "d",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.2,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Animation › « Rotation » ou images clés de rotation + échelle."
+   ],
+   "premiere": [
+    "Transform : Rotation 0 → 360° et Scale qui compense, Bézier."
+   ],
+   "davinci": [
+    "Inspector Rotation Angle + Zoom en images clés."
+   ]
+  },
+  "sfx": [
+   "rc-whoosh-air.wav"
+  ],
+  "prompt": "Un tonneau à 360° sur le plan du drone."
+ },
+ {
+  "id": "respiration",
+  "cat": "mouvements",
+  "nom": "Breathing Zoom",
+  "fr": "Zoom respiration",
+  "resume": "Un zoom très lent qui avance et recule, comme une respiration.",
+  "quoi": "Oscillation de 3,5 % sur 3 s : le plan fixe paraît vivant sans qu’on remarque le mouvement.",
+  "quand": "Plans fixes, photos, interviews longues, plats.",
+  "styles": [
+   "Food",
+   "Interview",
+   "Photo"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "respiration"
+  },
+  "params": [
+   {
+    "k": "amplitude",
+    "label": "Amplitude",
+    "type": "range",
+    "min": 0.01,
+    "max": 0.1,
+    "step": 0.005,
+    "def": 0.035
+   },
+   {
+    "k": "periode",
+    "label": "Période (s)",
+    "type": "range",
+    "min": 1,
+    "max": 8,
+    "step": 0.5,
+    "def": 3
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Images clés d’échelle 100 → 104 → 100 % en courbe douce."
+   ],
+   "premiere": [
+    "Images clés d’échelle 100 → 104 → 100 % en courbe douce."
+   ],
+   "davinci": [
+    "Images clés d’échelle 100 → 104 → 100 % en courbe douce."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "push-in",
+  "cat": "mouvements",
+  "nom": "Slow Push-In",
+  "fr": "Travelling avant lent",
+  "resume": "La caméra avance doucement vers le sujet : tension, intimité, importance.",
+  "quoi": "Au tournage : dolly, slider ou gimbal qui avance de 30 cm à 1 m. Au montage : zoom progressif 1 → 1,12.",
+  "quand": "Moment émotion, révélation, phrase clé.",
+  "styles": [
+   "Cinéma",
+   "Interview",
+   "Pub"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-progressif"
+  },
+  "recette": {
+   "capcut": [
+    "Zoom 100 → 112 % sur toute la durée, courbe ease-in-out."
+   ],
+   "premiere": [
+    "Zoom 100 → 112 % sur toute la durée, courbe ease-in-out."
+   ],
+   "davinci": [
+    "Zoom 100 → 112 % sur toute la durée, courbe ease-in-out."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Travelling avant lent pendant la phrase clé."
+ },
+ {
+  "id": "pull-out",
+  "cat": "mouvements",
+  "nom": "Pull-Out Reveal",
+  "fr": "Travelling arrière",
+  "resume": "La caméra recule et révèle le contexte : où l’on est, combien ils sont.",
+  "quoi": "Commencer serré sur un détail et reculer jusqu’au plan large. Au montage : zoom-out-reveal.",
+  "quand": "Ouverture, fin, révélation d’un lieu.",
+  "styles": [
+   "Immobilier",
+   "Voyage",
+   "Food"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "zoom-out-reveal"
+  },
+  "recette": {
+   "capcut": [
+    "Échelle 160 → 100 % en ease-out expo."
+   ],
+   "premiere": [
+    "Échelle 160 → 100 % en ease-out expo."
+   ],
+   "davinci": [
+    "Échelle 160 → 100 % en ease-out expo."
+   ]
+  },
+  "sfx": [
+   "rc-souffle-inverse.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "whip-tilt",
+  "cat": "mouvements",
+  "nom": "Whip Tilt",
+  "fr": "Panoramique vertical fouetté",
+  "resume": "Coup de caméra rapide de haut en bas (ou l’inverse) qui floute tout.",
+  "quoi": "La version verticale du whip pan : idéale en 9:16. En transition : whip-pan direction haut/bas.",
+  "quand": "Du ciel au plat, du visage aux chaussures.",
+  "styles": [
+   "TikTok",
+   "Mode",
+   "Food"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "transition": "whip-pan"
+  },
+  "params": [
+   {
+    "k": "duree",
+    "label": "Durée (s)",
+    "type": "range",
+    "min": 0.15,
+    "max": 2,
+    "step": 0.05,
+    "def": 0.4
+   },
+   {
+    "k": "direction",
+    "label": "Sens",
+    "type": "choice",
+    "options": [
+     "haut",
+     "bas"
+    ],
+    "def": "bas"
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Deux mouvements rapides dans le même sens, coupe au milieu du flou."
+   ],
+   "premiere": [
+    "Deux mouvements rapides dans le même sens, coupe au milieu du flou."
+   ],
+   "davinci": [
+    "Deux mouvements rapides dans le même sens, coupe au milieu du flou."
+   ]
+  },
+  "sfx": [
+   "rc-swish-rapide.wav"
+  ],
+  "prompt": ""
+ },
+ {
+  "id": "low-shutter",
+  "cat": "mouvements",
+  "nom": "Low Shutter Drag",
+  "fr": "Obturation lente",
+  "resume": "Traînées de mouvement autour d’un sujet net : énergie de nuit, de fête.",
+  "quoi": "Vitesse d’obturation lente (1/8 à 1/15) + flash ou sujet immobile. Au montage : écho / traînées.",
+  "quand": "Soirées, clubs, villes de nuit.",
+  "styles": [
+   "Clip",
+   "Événement"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "echo-trails"
+  },
+  "recette": {
+   "capcut": [
+    "Au montage : effet « Écho » / Lagfun léger."
+   ],
+   "premiere": [
+    "Au montage : effet « Écho » / Lagfun léger."
+   ],
+   "davinci": [
+    "Au montage : effet « Écho » / Lagfun léger."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "choker",
+  "cat": "cadrage",
+  "nom": "Choker Close-Up",
+  "fr": "Très gros plan visage",
+  "resume": "Du menton au front, voire plus serré : émotion maximale.",
+  "quoi": "On coupe le haut du crâne volontairement. Réservé aux moments forts.",
+  "quand": "Réaction, dégustation, punchline.",
+  "styles": [
+   "Cinéma",
+   "Humour"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "zoom-sec"
+  },
+  "recette": {
+   "capcut": [
+    "Recadrage à 160-180 % sur la réaction."
+   ],
+   "premiere": [
+    "Recadrage à 160-180 % sur la réaction."
+   ],
+   "davinci": [
+    "Recadrage à 160-180 % sur la réaction."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "carte-flottante",
+  "cat": "cadrage",
+  "nom": "Floating Card",
+  "fr": "Plan en carte",
+  "resume": "Le plan devient une carte bordée qui flotte sur sa version floue.",
+  "quoi": "Le plan réduit à 80 % avec un liseré blanc, fond = même plan flouté et assombri.",
+  "quand": "Montrer une capture, un avis client, une vidéo horizontale en vertical.",
+  "styles": [
+   "App / SaaS",
+   "Tuto",
+   "Reels"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "carte-flottante"
+  },
+  "params": [
+   {
+    "k": "taille",
+    "label": "Taille",
+    "type": "range",
+    "min": 0.5,
+    "max": 0.95,
+    "step": 0.01,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Duplique le clip : dessous flou (40) + assombri ; dessus à 80 % avec contour."
+   ],
+   "premiere": [
+    "Duplique le clip : dessous flou (40) + assombri ; dessus à 80 % avec contour."
+   ],
+   "davinci": [
+    "Duplique le clip : dessous flou (40) + assombri ; dessus à 80 % avec contour."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "triple-ecran",
+  "cat": "cadrage",
+  "nom": "Triple Split",
+  "fr": "Triple écran",
+  "resume": "La bande centrale du plan répétée trois fois en vertical.",
+  "quoi": "Effet clip/mode : rythme graphique immédiat.",
+  "quand": "Mode, danse, clip, refrain.",
+  "styles": [
+   "Clip",
+   "Mode"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "triple-ecran"
+  },
+  "recette": {
+   "capcut": [
+    "Trois copies recadrées empilées (CapCut : « Split 3 »)."
+   ],
+   "premiere": [
+    "Trois copies recadrées empilées (CapCut : « Split 3 »)."
+   ],
+   "davinci": [
+    "Trois copies recadrées empilées (CapCut : « Split 3 »)."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "tilt-shift",
+  "cat": "effets",
+  "nom": "Tilt-Shift",
+  "fr": "Effet maquette",
+  "resume": "Le haut et le bas flous, couleurs vives : le lieu ressemble à une miniature.",
+  "quoi": "Bandes floues en deux paliers + saturation 1,3. Plus fort sur des plans larges vus d’en haut.",
+  "quand": "Villes, foules, timelapses, vues de terrasse.",
+  "styles": [
+   "Voyage",
+   "Timelapse"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "tilt-shift"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Flou d’objectif en dégradé haut/bas (CapCut : « Tilt-shift »)."
+   ],
+   "premiere": [
+    "Flou d’objectif en dégradé haut/bas (CapCut : « Tilt-shift »)."
+   ],
+   "davinci": [
+    "Flou d’objectif en dégradé haut/bas (CapCut : « Tilt-shift »)."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "fisheye",
+  "cat": "effets",
+  "nom": "Fisheye",
+  "fr": "Fish-eye",
+  "resume": "Déformation en bombé façon objectif 8 mm : skate, rap, humour.",
+  "quoi": "Distorsion en barillet puis recadrage pour enlever les bords.",
+  "quand": "Gros plan comique, clip rap, skate, POV.",
+  "styles": [
+   "Humour",
+   "Clip"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "fisheye"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effet « Fish-eye » / Lens Distortion négatif."
+   ],
+   "premiere": [
+    "Effet « Fish-eye » / Lens Distortion négatif."
+   ],
+   "davinci": [
+    "Effet « Fish-eye » / Lens Distortion négatif."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "halation",
+  "cat": "effets",
+  "nom": "Halation",
+  "fr": "Halo pellicule",
+  "resume": "Un halo rouge-orangé autour des lumières fortes, comme sur la pellicule cinéma.",
+  "quoi": "Les hautes lumières isolées, floutées, teintées rouge et ajoutées en Écran.",
+  "quand": "Rendu cinéma, nuit, néons, bougies, soleil.",
+  "styles": [
+   "Cinéma",
+   "Clip"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "halation"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 1.5,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Duplique, garde les hautes lumières, flou + teinte rouge, mode Écran."
+   ],
+   "premiere": [
+    "Calque dupliqué, Luma Key, Gaussian Blur, Tint rouge, Screen."
+   ],
+   "davinci": [
+    "OFX « Halation » (Studio) ou nœud parallèle : qualifier les hautes lumières + Blur + teinte rouge."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Ajoute de la halation sur les bougies."
+ },
+ {
+  "id": "pro-mist",
+  "cat": "effets",
+  "nom": "Pro-Mist Diffusion",
+  "fr": "Filtre diffusion",
+  "resume": "Les lumières fleurissent, la peau s’adoucit : le filtre préféré des clips.",
+  "quoi": "Version floue du plan mélangée en « éclaircir ».",
+  "quand": "Portrait, mariage, clip, ambiance du soir.",
+  "styles": [
+   "Clip",
+   "Portrait",
+   "Mariage"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "pro-mist"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 0.8,
+    "step": 0.05,
+    "def": 0.35
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Duplique, flou fort, mode « Éclaircir » à 30-40 %."
+   ],
+   "premiere": [
+    "Duplique, flou fort, mode « Éclaircir » à 30-40 %."
+   ],
+   "davinci": [
+    "Duplique, flou fort, mode « Éclaircir » à 30-40 %."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "saccade",
+  "cat": "effets",
+  "nom": "Step Printing",
+  "fr": "Saccade (cadence réduite)",
+  "resume": "Une image saccadée à 12 i/s dans une vidéo fluide : nerveux, « clip ».",
+  "quoi": "Réduction de cadence puis retour à 30 i/s : chaque image tient plus longtemps.",
+  "quand": "Danse, mode, action, edits.",
+  "styles": [
+   "Clip",
+   "Mode",
+   "Edit"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "saccade"
+  },
+  "params": [
+   {
+    "k": "ips",
+    "label": "Images/s",
+    "type": "range",
+    "min": 6,
+    "max": 20,
+    "step": 1,
+    "def": 12
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Effet « Posterize Time » (Premiere) / « Cadence » ; CapCut : « Stop motion »."
+   ],
+   "premiere": [
+    "Effet « Posterize Time » (Premiere) / « Cadence » ; CapCut : « Stop motion »."
+   ],
+   "davinci": [
+    "Effet « Posterize Time » (Premiere) / « Cadence » ; CapCut : « Stop motion »."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "duotone",
+  "cat": "effets",
+  "nom": "Duotone",
+  "fr": "Bichromie",
+  "resume": "L’image en deux couleurs seulement : affiche, couverture, très graphique.",
+  "quoi": "Noir et blanc contrasté puis ombres → couleur 1, lumières → couleur 2.",
+  "quand": "Intro, titres, marques, musique.",
+  "styles": [
+   "Motion design",
+   "Clip"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "duotone"
+  },
+  "params": [
+   {
+    "k": "palette",
+    "label": "Palette",
+    "type": "choice",
+    "options": [
+     "bleu-orange",
+     "violet-jaune",
+     "rouge-noir",
+     "vert-creme"
+    ],
+    "def": "bleu-orange"
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Noir et blanc + « Tint » / « Gradient Map » à deux couleurs."
+   ],
+   "premiere": [
+    "Noir et blanc + « Tint » / « Gradient Map » à deux couleurs."
+   ],
+   "davinci": [
+    "Noir et blanc + « Tint » / « Gradient Map » à deux couleurs."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "pellicule-35",
+  "cat": "effets",
+  "nom": "35mm Film Emulation",
+  "fr": "Pellicule 35 mm",
+  "resume": "Tout le rendu pellicule en un effet : flottement, scintillement, grain, halo.",
+  "quoi": "Gate weave (le cadre flotte de quelques pixels), flicker de lumière, grain temporel, halation.",
+  "quand": "Souvenirs, mode, clip, rendu « film » sur des plans de téléphone.",
+  "styles": [
+   "Cinéma",
+   "Vintage",
+   "Mode"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "effet": "pellicule-35"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 1.8,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Grain + Halation + léger Transform aléatoire + flicker d’exposition."
+   ],
+   "premiere": [
+    "Grain + Halation + léger Transform aléatoire + flicker d’exposition."
+   ],
+   "davinci": [
+    "Grain + Halation + léger Transform aléatoire + flicker d’exposition."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Rendu pellicule 35 mm sur tout le montage."
+ },
+ {
+  "id": "scintillement",
+  "cat": "effets",
+  "nom": "Light Flicker",
+  "fr": "Scintillement",
+  "resume": "La lumière vacille, comme une bougie, un néon fatigué ou un vieux projecteur.",
+  "quoi": "Variation rapide et irrégulière de luminosité.",
+  "quand": "Horreur, rétro, bougies, ambiance bar.",
+  "styles": [
+   "Rétro",
+   "Horreur"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "scintillement"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Images clés de luminosité irrégulières ou effet « Flicker »."
+   ],
+   "premiere": [
+    "Images clés de luminosité irrégulières ou effet « Flicker »."
+   ],
+   "davinci": [
+    "Images clés de luminosité irrégulières ou effet « Flicker »."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-tirage-cinema",
+  "cat": "etalonnage",
+  "nom": "Print Film Emulation",
+  "fr": "Tirage cinéma",
+  "resume": "Le rendu « copie de film » : noirs denses, ombres sarcelle, hautes lumières crème qui s’arrondissent.",
+  "quoi": "Roll-off des hautes lumières, courbe en S douce, split toning sarcelle/crème, verts ramenés vers le sarcelle, densité soustractive, tons chair protégés.",
+  "quand": "Tout projet qui doit « faire cinéma ». Le look de référence.",
+  "styles": [
+   "Cinéma",
+   "Pub"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "effet": "look",
+   "lut": "tirage-cinema"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe tirage-cinema.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : tirage-cinema.cube."
+   ],
+   "davinci": [
+    "Copie tirage-cinema.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-blockbuster",
+  "cat": "etalonnage",
+  "nom": "Blockbuster Teal & Orange",
+  "fr": "Blockbuster",
+  "resume": "Sarcelle-orange franc, contraste fort, peaux protégées.",
+  "quoi": "Sarcelle-orange franc, contraste fort, peaux protégées.",
+  "quand": "Action, voyage, pub énergique.",
+  "styles": [
+   "Pub",
+   "Voyage",
+   "Sport"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "blockbuster"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe blockbuster.cube (Réglages › LUT › Importer), intensité 70 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : blockbuster.cube."
+   ],
+   "davinci": [
+    "Copie blockbuster.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-cine-douce",
+  "cat": "etalonnage",
+  "nom": "Soft Cinema Stock",
+  "fr": "Ciné douce",
+  "resume": "Contraste bas, couleurs retenues, ombres légèrement levées : élégant et calme.",
+  "quoi": "Contraste bas, couleurs retenues, ombres légèrement levées : élégant et calme.",
+  "quand": "Documentaire, portrait, mode sobre.",
+  "styles": [
+   "Documentaire",
+   "Mode"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "cine-douce"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe cine-douce.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : cine-douce.cube."
+   ],
+   "davinci": [
+    "Copie cine-douce.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-gourmand",
+  "cat": "etalonnage",
+  "nom": "Food Appetite",
+  "fr": "Gourmand",
+  "resume": "Rouges et orangés riches, herbes fraîches, blancs gardés neutres : donne faim.",
+  "quoi": "Rouges (+22 % saturation), orangés et croûtes dorées (+18 %), herbes poussées vers le jaune-vert, blancs (assiettes, nappes) désaturés pour rester propres, chaleur légère dans les lumières.",
+  "quand": "Restaurants, recettes, food.",
+  "styles": [
+   "Food"
+  ],
+  "niveau": "signature",
+  "moteur": {
+   "effet": "look",
+   "lut": "gourmand"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe gourmand.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : gourmand.cube."
+   ],
+   "davinci": [
+    "Copie gourmand.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": "Applique le look gourmand sur tous les plats."
+ },
+ {
+  "id": "look-dorure",
+  "cat": "etalonnage",
+  "nom": "Golden Luxury",
+  "fr": "Dorure",
+  "resume": "Hautes lumières dorées, noirs profonds, bleus éteints : luxe et soirée.",
+  "quoi": "Hautes lumières dorées, noirs profonds, bleus éteints : luxe et soirée.",
+  "quand": "Hôtels, bijoux, restaurants chics, mariage.",
+  "styles": [
+   "Luxe",
+   "Mariage"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "dorure"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe dorure.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : dorure.cube."
+   ],
+   "davinci": [
+    "Copie dorure.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-nordique",
+  "cat": "etalonnage",
+  "nom": "Nordic Cold",
+  "fr": "Nordique",
+  "resume": "Froid, désaturé, noirs levés : minimaliste scandinave.",
+  "quoi": "Froid, désaturé, noirs levés : minimaliste scandinave.",
+  "quand": "Architecture, hiver, marques épurées.",
+  "styles": [
+   "Architecture",
+   "Minimal"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "nordique"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe nordique.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : nordique.cube."
+   ],
+   "davinci": [
+    "Copie nordique.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-nuit-urbaine",
+  "cat": "etalonnage",
+  "nom": "Urban Night",
+  "fr": "Nuit urbaine",
+  "resume": "Ombres cyan, lumières magenta, néons boostés, sodium calmé.",
+  "quoi": "Ombres cyan, lumières magenta, néons boostés, sodium calmé.",
+  "quand": "Ville la nuit, clubs, clips.",
+  "styles": [
+   "Clip",
+   "Nuit"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "nuit-urbaine"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe nuit-urbaine.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : nuit-urbaine.cube."
+   ],
+   "davinci": [
+    "Copie nuit-urbaine.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-inversible",
+  "cat": "etalonnage",
+  "nom": "Slide Film",
+  "fr": "Inversible",
+  "resume": "Le rendu diapositive : saturé, contrasté, couleurs denses.",
+  "quoi": "Le rendu diapositive : saturé, contrasté, couleurs denses.",
+  "quand": "Voyage, été, mode colorée.",
+  "styles": [
+   "Voyage",
+   "Mode"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "inversible"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe inversible.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : inversible.cube."
+   ],
+   "davinci": [
+    "Copie inversible.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-peau-douce",
+  "cat": "etalonnage",
+  "nom": "Skin Friendly",
+  "fr": "Peau douce",
+  "resume": "Contraste doux, tons chair lumineux, aucune dominante agressive.",
+  "quoi": "Contraste doux, tons chair lumineux, aucune dominante agressive.",
+  "quand": "Face cam, portrait, beauté.",
+  "styles": [
+   "Face cam",
+   "Beauté"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "peau-douce"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe peau-douce.cube (Réglages › LUT › Importer), intensité 70 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : peau-douce.cube."
+   ],
+   "davinci": [
+    "Copie peau-douce.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-dune",
+  "cat": "etalonnage",
+  "nom": "Desert Epic",
+  "fr": "Désert",
+  "resume": "Monochrome ocre et sable, bleus éteints : épique, aride.",
+  "quoi": "Monochrome ocre et sable, bleus éteints : épique, aride.",
+  "quand": "Paysages, épique, mode.",
+  "styles": [
+   "Cinéma",
+   "Voyage"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "dune"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe dune.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : dune.cube."
+   ],
+   "davinci": [
+    "Copie dune.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-code-vert",
+  "cat": "etalonnage",
+  "nom": "Digital Green",
+  "fr": "Code vert",
+  "resume": "Dominante verte froide et contrastée : tech, thriller.",
+  "quoi": "Dominante verte froide et contrastée : tech, thriller.",
+  "quand": "Tech, thriller, hacking.",
+  "styles": [
+   "Tech",
+   "Thriller"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "code-vert"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe code-vert.cube (Réglages › LUT › Importer), intensité 70 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : code-vert.cube."
+   ],
+   "davinci": [
+    "Copie code-vert.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-argentique-nb",
+  "cat": "etalonnage",
+  "nom": "Silver B&W",
+  "fr": "Argentique N&B",
+  "resume": "Noir et blanc avec réponse « filtre rouge » (ciels sombres, peaux claires) et ton chaud léger.",
+  "quoi": "Noir et blanc avec réponse « filtre rouge » (ciels sombres, peaux claires) et ton chaud léger.",
+  "quand": "Portrait, street, intemporel.",
+  "styles": [
+   "Portrait",
+   "Street"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "argentique-nb"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe argentique-nb.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : argentique-nb.cube."
+   ],
+   "davinci": [
+    "Copie argentique-nb.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-pastel",
+  "cat": "etalonnage",
+  "nom": "Pastel Dream",
+  "fr": "Pastel",
+  "resume": "Noirs levés, rose et bleu doux : rêveur, girly, printemps.",
+  "quoi": "Noirs levés, rose et bleu doux : rêveur, girly, printemps.",
+  "quand": "Lifestyle, mode, pâtisserie.",
+  "styles": [
+   "Lifestyle",
+   "Mode"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "pastel"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.7
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe pastel.cube (Réglages › LUT › Importer), intensité 70 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : pastel.cube."
+   ],
+   "davinci": [
+    "Copie pastel.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-sombre",
+  "cat": "etalonnage",
+  "nom": "Dark Moody",
+  "fr": "Sombre",
+  "resume": "Sombre, verts olive, couleurs retenues : le « moody » d’Instagram.",
+  "quoi": "Sombre, verts olive, couleurs retenues : le « moody » d’Instagram.",
+  "quand": "Food de caractère, café, automne.",
+  "styles": [
+   "Food",
+   "Lifestyle"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "sombre"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe sombre.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : sombre.cube."
+   ],
+   "davinci": [
+    "Copie sombre.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-heure-bleue",
+  "cat": "etalonnage",
+  "nom": "Blue Hour",
+  "fr": "Heure bleue",
+  "resume": "Ombres bleu profond, lumières chaudes : le moment après le coucher du soleil.",
+  "quoi": "Ombres bleu profond, lumières chaudes : le moment après le coucher du soleil.",
+  "quand": "Terrasses, villes, extérieurs du soir.",
+  "styles": [
+   "Voyage",
+   "Immobilier"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "heure-bleue"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe heure-bleue.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : heure-bleue.cube."
+   ],
+   "davinci": [
+    "Copie heure-bleue.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-editorial",
+  "cat": "etalonnage",
+  "nom": "Editorial Clean",
+  "fr": "Éditorial",
+  "resume": "Propre, légèrement contrasté, rouges assumés : magazine.",
+  "quoi": "Propre, légèrement contrasté, rouges assumés : magazine.",
+  "quand": "Mode, beauté, marque.",
+  "styles": [
+   "Mode",
+   "Beauté"
+  ],
+  "niveau": "pro",
+  "moteur": {
+   "effet": "look",
+   "lut": "editorial"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 0.8
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe editorial.cube (Réglages › LUT › Importer), intensité 80 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : editorial.cube."
+   ],
+   "davinci": [
+    "Copie editorial.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-apple-log-709",
+  "cat": "etalonnage",
+  "nom": "Apple Log → Rec.709",
+  "fr": "Conversion Apple Log",
+  "resume": "LUT technique : transforme un rush iPhone 15 Pro / 16 Pro filmé en Apple Log en image normale (Rec.709).",
+  "quoi": "Décodage de la courbe Apple Log, gamut Rec.2020 → Rec.709, courbe filmique et gamma 709.",
+  "quand": "Toujours en premier nœud sur des rushs Apple Log, AVANT le look créatif.",
+  "styles": [
+   "Technique"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "look",
+   "lut": "apple-log-709"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe apple-log-709.cube (Réglages › LUT › Importer), intensité 100 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : apple-log-709.cube."
+   ],
+   "davinci": [
+    "Copie apple-log-709.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ },
+ {
+  "id": "look-slog3-709",
+  "cat": "etalonnage",
+  "nom": "S-Log3 → Rec.709",
+  "fr": "Conversion S-Log3",
+  "resume": "LUT technique : transforme un rush Sony S-Log3 / S-Gamut3.Cine en Rec.709.",
+  "quoi": "LUT technique : transforme un rush Sony S-Log3 / S-Gamut3.Cine en Rec.709.",
+  "quand": "Rushs Sony (FX3, A7S III, A7 IV…) filmés en S-Log3.",
+  "styles": [
+   "Technique"
+  ],
+  "niveau": "base",
+  "moteur": {
+   "effet": "look",
+   "lut": "slog3-709"
+  },
+  "params": [
+   {
+    "k": "force",
+    "label": "Intensité",
+    "type": "range",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
+  "recette": {
+   "capcut": [
+    "Importe slog3-709.cube (Réglages › LUT › Importer), intensité 100 %."
+   ],
+   "premiere": [
+    "Lumetri › Creative › Look › Browse : slog3-709.cube."
+   ],
+   "davinci": [
+    "Copie slog3-709.cube dans le dossier LUT de Resolve, puis nœud › LUT 3D."
+   ]
+  },
+  "sfx": [],
+  "prompt": ""
+ }
+]
