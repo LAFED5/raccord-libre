@@ -2289,7 +2289,7 @@
   "nom": "Vignette",
   "fr": "Vignettage",
   "resume": "Bords légèrement assombris pour attirer l’œil au centre.",
-  "quoi": "Assombrissement radial.",
+  "quoi": "Assombrissement radial à deux intensités : normale jusqu’à 1,3 inclus (par défaut 1), renforcée au-delà.",
   "quand": "Portraits, produit, ambiance.",
   "styles": [
    "Cinéma",
@@ -2299,6 +2299,17 @@
   "moteur": {
    "effet": "vignette"
   },
+  "params": [
+   {
+    "k": "force",
+    "label": "Force",
+    "type": "range",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "def": 1
+   }
+  ],
   "recette": {
    "capcut": [
     "Réglages › Vignette."
